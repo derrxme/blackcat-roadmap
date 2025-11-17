@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/content/css-content/style.css">
+    <title>Konten Teks & Media HTML - BlackCat</title>
+</head>
+<body>
+    <header>
+        <h1>Konten Teks & Media HTML5 - BlackCat</h1>
+        <p>Panduan lengkap tentang tag teks, list, tabel, dan media dalam HTML</p>
+    </header>
+
+    <nav>
+        <h1>Black<span>Cat</span></h1>
+        <ul>
+            <li><a href="/index.html">Home</a></li>
+            <li><a href="/html/html5.html">Back</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <article id="pengenalan">
+            <h2>Pengenalan Konten Teks & Media</h2>
+            <p>HTML menyediakan berbagai elemen untuk menampilkan dan mengatur konten teks serta media. Elemen-elemen ini membantu membuat konten yang terstruktur, mudah dibaca, dan dapat diakses.</p>
+        </article>
+
+        <section id="tag-teks">
+            <h2>1. Tag Teks Formatting</h2>
+            <p>HTML memiliki berbagai tag untuk memformat teks sesuai dengan makna semantiknya.</p>
+            
+            <h3>&lt;strong&gt; - Teks Penting</h3>
+            <p>Tag <code>&lt;strong&gt;</code> digunakan untuk menandai teks yang sangat penting atau urgent.</p>
+            <pre><code>&lt;p&gt;Perhatian: &lt;strong&gt;Jangan pernah membagikan password&lt;/strong&gt; kepada siapapun.&lt;/p&gt;</code></pre>
+            <p><strong>Hasil:</strong> Perhatian: <strong>Jangan pernah membagikan password</strong> kepada siapapun.</p>
+            
+            <h3>&lt;em&gt; - Teks Penekanan</h3>
+            <p>Tag <code>&lt;em&gt;</code> digunakan untuk memberikan penekanan pada teks.</p>
+            <pre><code>&lt;p&gt;Kamu &lt;em&gt;harus&lt;/em&gt; menyelesaikan tugas ini hari ini.&lt;/p&gt;</code></pre>
+            <p><strong>Hasil:</strong> Kamu <em>harus</em> menyelesaikan tugas ini hari ini.</p>
+            
+            <h3>&lt;blockquote&gt; - Kutipan Panjang</h3>
+            <p>Tag <code>&lt;blockquote&gt;</code> digunakan untuk kutipan panjang dari sumber lain.</p>
+            <pre><code>&lt;blockquote cite="https://example.com"&gt;
+    &lt;p&gt;Ini adalah kutipan panjang dari sebuah sumber terpercaya 
+    yang perlu ditampilkan dengan format khusus.&lt;/p&gt;
+    &lt;footer&gt;— Nama Penulis, &lt;cite&gt;Judul Buku&lt;/cite&gt;&lt;/footer&gt;
+&lt;/blockquote&gt;</code></pre>
+            
+            <h3>Contoh Lain Tag Teks</h3>
+            <pre><code>&lt;small&gt;Teks kecil&lt;/small&gt;
+&lt;mark&gt;Teks ditandai&lt;/mark&gt;
+&lt;del&gt;Teks dihapus&lt;/del&gt;
+&lt;ins&gt;Teks disisipkan&lt;/ins&gt;
+&lt;sub&gt;Subscript&lt;/sub&gt;
+&lt;sup&gt;Superscript&lt;/sup&gt;</code></pre>
+        </section>
+
+        <section id="list">
+            <h2>2. List (Daftar)</h2>
+            <p>HTML menyediakan tiga jenis list untuk menampilkan data dalam bentuk daftar.</p>
+            
+            <h3>Unordered List (&lt;ul&gt;)</h3>
+            <p>Digunakan untuk daftar tanpa urutan tertentu (bullet points).</p>
+            <pre><code>&lt;ul&gt;
+    &lt;li&gt;Item pertama&lt;/li&gt;
+    &lt;li&gt;Item kedua&lt;/li&gt;
+    &lt;li&gt;Item ketiga&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+            
+            <h3>Ordered List (&lt;ol&gt;)</h3>
+            <p>Digunakan untuk daftar dengan urutan tertentu (nomor).</p>
+            <pre><code>&lt;ol&gt;
+    &lt;li&gt;Langkah pertama&lt;/li&gt;
+    &lt;li&gt;Langkah kedua&lt;/li&gt;
+    &lt;li&gt;Langkah ketiga&lt;/li&gt;
+&lt;/ol&gt;</code></pre>
+            
+            <h3>Description List (&lt;dl&gt;)</h3>
+            <p>Digunakan untuk daftar istilah dan deskripsinya.</p>
+            <pre><code>&lt;dl&gt;
+    &lt;dt&gt;HTML&lt;/dt&gt;
+    &lt;dd&gt;HyperText Markup Language&lt;/dd&gt;
+    &lt;dt&gt;CSS&lt;/dt&gt;
+    &lt;dd&gt;Cascading Style Sheets&lt;/dd&gt;
+&lt;/dl&gt;</code></pre>
+            
+            <h3>List Bersarang (Nested List)</h3>
+            <pre><code>&lt;ul&gt;
+    &lt;li&gt;Kategori 1
+        &lt;ul&gt;
+            &lt;li&gt;Subitem 1.1&lt;/li&gt;
+            &lt;li&gt;Subitem 1.2&lt;/li&gt;
+        &lt;/ul&gt;
+    &lt;/li&gt;
+    &lt;li&gt;Kategori 2&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+        </section>
+
+        <section id="tabel">
+            <h2>3. Tabel Sederhana</h2>
+            <p>Tabel digunakan untuk menampilkan data dalam format baris dan kolom.</p>
+            
+            <h3>Struktur Dasar Tabel</h3>
+            <pre><code>&lt;table&gt;
+    &lt;caption&gt;Judul Tabel&lt;/caption&gt;
+    &lt;thead&gt;
+        &lt;tr&gt;
+            &lt;th&gt;Header 1&lt;/th&gt;
+            &lt;th&gt;Header 2&lt;/th&gt;
+            &lt;th&gt;Header 3&lt;/th&gt;
+        &lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tbody&gt;
+        &lt;tr&gt;
+            &lt;td&gt;Data 1.1&lt;/td&gt;
+            &lt;td&gt;Data 1.2&lt;/td&gt;
+            &lt;td&gt;Data 1.3&lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+            &lt;td&gt;Data 2.1&lt;/td&gt;
+            &lt;td&gt;Data 2.2&lt;/td&gt;
+            &lt;td&gt;Data 2.3&lt;/td&gt;
+        &lt;/tr&gt;
+    &lt;/tbody&gt;
+&lt;/table&gt;</code></pre>
+            
+            <h3>Contoh Tabel Data</h3>
+            <pre><code>&lt;table&gt;
+    &lt;caption&gt;Data Mahasiswa&lt;/caption&gt;
+    &lt;thead&gt;
+        &lt;tr&gt;
+            &lt;th&gt;NIM&lt;/th&gt;
+            &lt;th&gt;Nama&lt;/th&gt;
+            &lt;th&gt;Jurusan&lt;/th&gt;
+            &lt;th&gt;IPK&lt;/th&gt;
+        &lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tbody&gt;
+        &lt;tr&gt;
+            &lt;td&gt;2023001&lt;/td&gt;
+            &lt;td&gt;Andi Wijaya&lt;/td&gt;
+            &lt;td&gt;Teknik Informatika&lt;/td&gt;
+            &lt;td&gt;3.75&lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+            &lt;td&gt;2023002&lt;/td&gt;
+            &lt;td&gt;Sari Dewi&lt;/td&gt;
+            &lt;td&gt;Sistem Informasi&lt;/td&gt;
+            &lt;td&gt;3.82&lt;/td&gt;
+        &lt;/tr&gt;
+    &lt;/tbody&gt;
+&lt;/table&gt;</code></pre>
+        </section>
+
+        <section id="gambar">
+            <h2>4. Gambar dengan Alt Text</h2>
+            <p>Elemen <code>&lt;img&gt;</code> digunakan untuk menampilkan gambar dengan atribut <code>alt</code> untuk aksesibilitas.</p>
+            
+            <h3>Struktur Dasar Gambar</h3>
+            <pre><code>&lt;img src="path/to/image.jpg" alt="Deskripsi gambar" width="800" height="600"&gt;</code></pre>
+            
+            <h3>Atribut Penting</h3>
+            <ul>
+                <li><strong>src</strong>: Path atau URL gambar</li>
+                <li><strong>alt</strong>: Deskripsi alternatif (wajib untuk aksesibilitas)</li>
+                <li><strong>width & height</strong>: Dimensi gambar</li>
+                <li><strong>loading</strong>: "lazy" untuk lazy loading</li>
+            </ul>
+            
+            <h3>Contoh Penggunaan yang Benar</h3>
+            <pre><code>&lt;!-- Gambar dekoratif --&gt;
+&lt;img src="background.jpg" alt=""&gt;
+
+&lt;!-- Gambar informatif --&gt;
+&lt;img src="chart-sales.png" alt="Grafik penjualan triwulan 2024 menunjukkan peningkatan 25%"&gt;
+
+&lt;!-- Gambar dengan lazy loading --&gt;
+&lt;img src="product-large.jpg" alt="Foto produk smartphone terbaru" loading="lazy"&gt;</code></pre>
+            
+            <h3>Gambar dengan Figure & Figcaption</h3>
+            <pre><code>&lt;figure&gt;
+    &lt;img src="landscape.jpg" alt="Pemandangan gunung saat sunrise"&gt;
+    &lt;figcaption&gt;Gunung Merapi saat matahari terbit - Foto oleh Andi&lt;/figcaption&gt;
+&lt;/figure&gt;</code></pre>
+        </section>
+
+        <section id="contoh-kombinasi">
+            <h2>5. Contoh Kombinasi Lengkap</h2>
+            <p>Berikut contoh penggunaan berbagai elemen teks dan media dalam satu konten:</p>
+            
+            <pre><code>&lt;article&gt;
+    &lt;h2&gt;Review Produk Terbaru&lt;/h2&gt;
+    
+    &lt;figure&gt;
+        &lt;img src="smartphone-x.jpg" alt="Smartphone X dengan layar 6.7 inci dan kamera quad" loading="lazy"&gt;
+        &lt;figcaption&gt;Smartphone X - Edisi Limited&lt;/figcaption&gt;
+    &lt;/figure&gt;
+    
+    &lt;p&gt;Smartphone X hadir dengan fitur-fitur &lt;strong&gt;unggulan&lt;/strong&gt; yang &lt;em&gt;wajib&lt;/em&gt; 
+    kamu pertimbangkan sebelum membeli.</p&gt;
+    
+    &lt;blockquote&gt;
+        &lt;p&gt;"Ini adalah smartphone terbaik yang pernah saya gunakan dalam 5 tahun terakhir."&lt;/p&gt;
+        &lt;footer&gt;— Tech Review Magazine&lt;/footer&gt;
+    &lt;/blockquote&gt;
+    
+    &lt;h3&gt;Spesifikasi Teknis:&lt;/h3&gt;
+    &lt;table&gt;
+        &lt;thead&gt;
+            &lt;tr&gt;
+                &lt;th&gt;Komponen&lt;/th&gt;
+                &lt;th&gt;Spesifikasi&lt;/th&gt;
+            &lt;/tr&gt;
+        &lt;/thead&gt;
+        &lt;tbody&gt;
+            &lt;tr&gt;
+                &lt;td&gt;Processor&lt;/td&gt;
+                &lt;td&gt;Octa-core 3.2GHz&lt;/td&gt;
+            &lt;/tr&gt;
+            &lt;tr&gt;
+                &lt;td&gt;RAM&lt;/td&gt;
+                &lt;td&gt;8GB&lt;/td&gt;
+            &lt;/tr&gt;
+            &lt;tr&gt;
+                &lt;td&gt;Storage&lt;/td&gt;
+                &lt;td&gt;128GB&lt;/td&gt;
+            &lt;/tr&gt;
+        &lt;/tbody&gt;
+    &lt;/table&gt;
+    
+    &lt;h3&gt;Kelebihan:&lt;/h3&gt;
+    &lt;ul&gt;
+        &lt;li&gt;Baterai tahan lama&lt;/li&gt;
+        &lt;li&gt;Kamera berkualitas tinggi&lt;/li&gt;
+        &lt;li&gt;Desain premium&lt;/li&gt;
+    &lt;/ul&gt;
+&lt;/article&gt;</code></pre>
+        </section>
+    </main>
+
+    <aside>
+        <h3>Tips Penting</h3>
+        <ul>
+            <li>Selalu gunakan alt text yang deskriptif untuk gambar</li>
+            <li>Gunakan tag semantik yang tepat untuk teks</li>
+            <li>Pastikan tabel memiliki header yang jelas</li>
+            <li>Gunakan lazy loading untuk gambar yang tidak langsung terlihat</li>
+            <li>Validasi struktur HTML secara berkala</li>
+        </ul>
+    </aside>
+
+    <footer>
+        <p>&copy; 2025 Panduan Konten Teks & Media HTML5 by BlackCat. Semua hak dilindungi.</p>
+    </footer>
+</body>
+</html>

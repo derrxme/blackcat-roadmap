@@ -1,0 +1,1378 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/content/css-content/style.css">
+    <title>Komponen Web & Integrasi - BlackCat</title>
+    <style>
+        .demo-container {
+            margin: 20px 0;
+            border: 1px solid var(--card-border);
+            border-radius: 8px;
+            padding: 16px;
+            background: rgba(255,255,255,0.02);
+        }
+        
+        .demo-controls {
+            display: flex;
+            gap: 10px;
+            margin: 10px 0;
+            flex-wrap: wrap;
+        }
+        
+        .demo-controls button {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        
+        .demo-controls button:hover {
+            background: #e44f2b;
+        }
+        
+        .demo-controls button.secondary {
+            background: var(--link);
+        }
+        
+        .demo-controls button.secondary:hover {
+            background: #4a8cff;
+        }
+        
+        .component-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .component-card {
+            border: 1px solid var(--card-border);
+            border-radius: 8px;
+            padding: 16px;
+            background: rgba(255,255,255,0.02);
+        }
+        
+        .form-group {
+            margin: 10px 0;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: var(--text);
+        }
+        
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid var(--card-border);
+            border-radius: 4px;
+            background: rgba(255,255,255,0.05);
+            color: var(--text);
+            font-family: inherit;
+        }
+        
+        .slot-demo {
+            border: 2px dashed var(--accent);
+            padding: 20px;
+            margin: 10px 0;
+            border-radius: 8px;
+        }
+        
+        .lifecycle-demo {
+            background: rgba(248, 129, 102, 0.1);
+            border-left: 4px solid var(--accent);
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 4px;
+        }
+        
+        .shadow-dom-visual {
+            position: relative;
+            border: 2px solid var(--link);
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 8px;
+        }
+        
+        .shadow-dom-visual::before {
+            content: "Shadow DOM Boundary";
+            position: absolute;
+            top: -10px;
+            left: 10px;
+            background: var(--bg);
+            padding: 0 8px;
+            color: var(--link);
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Komponen Web & Integrasi - BlackCat</h1>
+        <p>Panduan lengkap tentang Web Components, custom elements, shadow DOM, dan integrasi dengan JS/CSS</p>
+    </header>
+
+    <nav>
+        <h1>Black<span>Cat</span></h1>
+        <ul>
+            <li><a href="/index.html">Home</a></li>
+            <li><a href="/html/html5.html">Back</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <article id="pengenalan">
+            <h2>Pengenalan Web Components</h2>
+            <p>Web Components adalah sekumpulan teknologi yang memungkinkan pembuatan komponen UI yang reusable dan encapsulated menggunakan web standards native.</p>
+        </article>
+
+        <section id="custom-elements">
+            <h2>1. Custom Elements</h2>
+            <p>Custom Elements memungkinkan membuat elemen HTML kustom dengan behavior yang ditentukan.</p>
+            
+            <h3>Membuat Custom Element Dasar</h3>
+            <pre><code>class SimpleGreeting extends HTMLElement {
+    constructor() {
+        super();
+        this.innerHTML = `&lt;h3&gt;Hello, World!&lt;/h3&gt;`;
+    }
+}
+
+// Mendaftarkan custom element
+customElements.define('simple-greeting', SimpleGreeting);</code></pre>
+
+            <div class="demo-container">
+                <h3>Demo Custom Element Dasar</h3>
+                <simple-greeting></simple-greeting>
+                <div class="demo-controls">
+                    <button onclick="createNewGreeting()">Buat Greeting Baru</button>
+                </div>
+            </div>
+
+            <h3>Custom Element dengan Attributes</h3>
+            <pre><code>class PersonalizedGreeting extends HTMLElement {
+    static get observedAttributes() {
+        return ['name', 'mood'];
+    }
+    
+    constructor() {
+        super();
+        this.attachShadow({ mode: 'open' });
+    }
+    
+    connectedCallback() {
+        this.render();
+    }
+    
+    attributeChangedCallback(name, oldValue, newValue) {
+        this.render();
+    }
+    
+    render() {
+        const name = this.getAttribute('name') || 'Stranger';
+        const mood = this.getAttribute('mood') || 'happy';
+        this.shadowRoot.innerHTML = `
+            &lt;style&gt;
+                .greeting {
+                    padding: 1rem;
+                    border: 2px solid #e44f2b;
+                    border-radius: 8px;
+                    background: rgba(228, 79, 43, 0.1);
+                }
+            &lt;/style&gt;
+            &lt;div class="greeting"&gt;
+                &lt;h3&gt;Hello, ${name}!&lt;/h3&gt;
+                &lt;p&gt;You look ${mood} today!&lt;/p&gt;
+            &lt;/div&gt;
+        `;
+    }
+}
+
+customElements.define('personalized-greeting', PersonalizedGreeting);</code></pre>
+
+            <div class="demo-container">
+                <h3>Demo Custom Element dengan Attributes</h3>
+                <personalized-greeting name="BlackCat" mood="awesome"></personalized-greeting>
+                <div class="form-group">
+                    <label for="userName">Nama:</label>
+                    <input type="text" id="userName" value="BlackCat">
+                </div>
+                <div class="form-group">
+                    <label for="userMood">Mood:</label>
+                    <select id="userMood">
+                        <option value="happy">Happy</option>
+                        <option value="awesome" selected>Awesome</option>
+                        <option value="excited">Excited</option>
+                        <option value="curious">Curious</option>
+                    </select>
+                </div>
+                <div class="demo-controls">
+                    <button onclick="updateGreeting()">Update Greeting</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="shadow-dom">
+            <h2>2. Shadow DOM</h2>
+            <p>Shadow DOM memberikan encapsulation untuk style dan markup komponen.</p>
+            
+            <h3>Membuat Shadow DOM</h3>
+            <pre><code>class ShadowCard extends HTMLElement {
+    constructor() {
+        super();
+        // Attach shadow root
+        this.attachShadow({ mode: 'open' });
+        
+        this.shadowRoot.innerHTML = `
+            &lt;style&gt;
+                .card {
+                    border: 1px solid #ccc;
+                    border-radius: 8px;
+                    padding: 16px;
+                    margin: 10px;
+                    background: white;
+                    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+                }
+                .title {
+                    color: #e44f2b;
+                    margin-top: 0;
+                }
+                ::slotted(p) {
+                    color: #666;
+                }
+            &lt;/style&gt;
+            &lt;div class="card"&gt;
+                &lt;h3 class="title"&gt;&lt;slot name="title"&gt;Default Title&lt;/slot&gt;&lt;/h3&gt;
+                &lt;div class="content"&gt;&lt;slot&gt;Default content...&lt;/slot&gt;&lt;/div&gt;
+            &lt;/div&gt;
+        `;
+    }
+}
+
+customElements.define('shadow-card', ShadowCard);</code></pre>
+
+            <div class="demo-container">
+                <h3>Demo Shadow DOM</h3>
+                <shadow-card>
+                    <span slot="title">Card dengan Shadow DOM</span>
+                    <p>Ini adalah konten yang di-slotted ke dalam shadow DOM.</p>
+                    <p>Style di luar tidak mempengaruhi komponen ini.</p>
+                </shadow-card>
+                
+                <div class="shadow-dom-visual">
+                    <h4>Area Light DOM (Outside Shadow DOM)</h4>
+                    <p>Style di sini bisa berbeda dengan inside shadow DOM</p>
+                    <shadow-card>
+                        <span slot="title">Card Lainnya</span>
+                        <p>Konten yang berbeda...</p>
+                    </shadow-card>
+                </div>
+            </div>
+        </section>
+
+        <section id="html-templates">
+            <h2>3. HTML Templates & Slots</h2>
+            <p>Template dan slots memungkinkan membuat markup yang reusable.</p>
+            
+            <h3>Menggunakan Template</h3>
+            <pre><code>&lt;template id="user-card-template"&gt;
+    &lt;style&gt;
+        .user-card {
+            border: 1px solid #58a6ff;
+            border-radius: 8px;
+            padding: 16px;
+            margin: 10px;
+            background: rgba(88, 166, 255, 0.1);
+        }
+        .avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: #58a6ff;
+            display: inline-block;
+            text-align: center;
+            line-height: 50px;
+            color: white;
+            font-weight: bold;
+        }
+    &lt;/style&gt;
+    &lt;div class="user-card"&gt;
+        &lt;div class="avatar"&gt;&lt;slot name="avatar"&gt;U&lt;/slot&gt;&lt;/div&gt;
+        &lt;h3&gt;&lt;slot name="name"&gt;Unknown User&lt;/slot&gt;&lt;/h3&gt;
+        &lt;p&gt;&lt;slot name="role"&gt;No role specified&lt;/slot&gt;&lt;/p&gt;
+        &lt;slot&gt;Additional information...&lt;/slot&gt;
+    &lt;/div&gt;
+&lt;/template&gt;</code></pre>
+
+            <div class="demo-container">
+                <h3>Demo Template & Slots</h3>
+                <template id="user-card-template">
+                    <style>
+                        .user-card {
+                            border: 1px solid var(--link);
+                            border-radius: 8px;
+                            padding: 16px;
+                            margin: 10px;
+                            background: rgba(88, 166, 255, 0.1);
+                        }
+                        .avatar {
+                            width: 50px;
+                            height: 50px;
+                            border-radius: 50%;
+                            background: var(--link);
+                            display: inline-block;
+                            text-align: center;
+                            line-height: 50px;
+                            color: white;
+                            font-weight: bold;
+                            margin-right: 12px;
+                        }
+                        .user-info {
+                            display: inline-block;
+                            vertical-align: top;
+                        }
+                    </style>
+                    <div class="user-card">
+                        <div class="avatar"><slot name="avatar">U</slot></div>
+                        <div class="user-info">
+                            <h3 style="margin: 0 0 5px 0;"><slot name="name">Unknown User</slot></h3>
+                            <p style="margin: 0; color: var(--muted);"><slot name="role">No role specified</slot></p>
+                        </div>
+                        <div style="margin-top: 10px;">
+                            <slot>Additional information...</slot>
+                        </div>
+                    </div>
+                </template>
+
+                <div id="template-demo-area"></div>
+                
+                <div class="demo-controls">
+                    <button onclick="createUserCard('Developer')">Buat Developer Card</button>
+                    <button onclick="createUserCard('Designer')">Buat Designer Card</button>
+                    <button onclick="createUserCard('Manager')">Buat Manager Card</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="lifecycle-callbacks">
+            <h2>4. Lifecycle Callbacks</h2>
+            <p>Custom elements memiliki lifecycle callbacks yang dipanggil pada berbagai tahap.</p>
+            
+            <h3>Lifecycle Methods</h3>
+            <pre><code>class LifecycleDemo extends HTMLElement {
+    constructor() {
+        super();
+        console.log('Constructor called');
+        this.counter = 0;
+    }
+    
+    connectedCallback() {
+        console.log('Element added to DOM');
+        this.render();
+    }
+    
+    disconnectedCallback() {
+        console.log('Element removed from DOM');
+    }
+    
+    adoptedCallback() {
+        console.log('Element moved to new document');
+    }
+    
+    attributeChangedCallback(name, oldValue, newValue) {
+        console.log(`Attribute ${name} changed from ${oldValue} to ${newValue}`);
+        this.render();
+    }
+    
+    static get observedAttributes() {
+        return ['data-count'];
+    }
+    
+    render() {
+        this.innerHTML = `&lt;div&gt;
+            &lt;h4&gt;Lifecycle Demo&lt;/h4&gt;
+            &lt;p&gt;Counter: ${this.getAttribute('data-count') || 0}&lt;/p&gt;
+            &lt;button onclick="this.getRootNode().host.increment()"&gt;Increment&lt;/button&gt;
+        &lt;/div&gt;`;
+    }
+    
+    increment() {
+        this.counter++;
+        this.setAttribute('data-count', this.counter);
+    }
+}
+
+customElements.define('lifecycle-demo', LifecycleDemo);</code></pre>
+
+            <div class="demo-container">
+                <h3>Demo Lifecycle Callbacks</h3>
+                <div class="lifecycle-demo">
+                    <p>Buka browser console untuk melihat lifecycle messages</p>
+                </div>
+                <lifecycle-demo data-count="0"></lifecycle-demo>
+                <div class="demo-controls">
+                    <button onclick="addLifecycleElement()">Tambah Element</button>
+                    <button onclick="removeLifecycleElement()">Hapus Element</button>
+                    <button onclick="updateLifecycleAttribute()">Update Attribute</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="komponen-lengkap">
+            <h2>5. Komponen Lengkap - Modal Component</h2>
+            
+            <h3>Modal Web Component</h3>
+            <pre><code>class CustomModal extends HTMLElement {
+    constructor() {
+        super();
+        this.attachShadow({ mode: 'open' });
+        this._isOpen = false;
+    }
+    
+    connectedCallback() {
+        this.render();
+        this.setupEventListeners();
+    }
+    
+    static get observedAttributes() {
+        return ['open', 'title'];
+    }
+    
+    attributeChangedCallback(name, oldValue, newValue) {
+        if (name === 'open') {
+            this._isOpen = newValue !== null;
+            this.toggleModal();
+        }
+        if (name === 'title') {
+            this.render();
+        }
+    }
+    
+    render() {
+        const title = this.getAttribute('title') || 'Modal Title';
+        
+        this.shadowRoot.innerHTML = `
+            &lt;style&gt;
+                :host {
+                    display: block;
+                }
+                
+                .overlay {
+                    position: fixed;
+                    top: 0;
+                    left: 0;
+                    width: 100%;
+                    height: 100%;
+                    background: rgba(0, 0, 0, 0.5);
+                    display: none;
+                    justify-content: center;
+                    align-items: center;
+                    z-index: 1000;
+                }
+                
+                .overlay.open {
+                    display: flex;
+                }
+                
+                .modal {
+                    background: var(--panel, white);
+                    border-radius: 8px;
+                    padding: 20px;
+                    min-width: 300px;
+                    max-width: 500px;
+                    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+                    border: 1px solid var(--card-border, #ccc);
+                }
+                
+                .header {
+                    display: flex;
+                    justify-content: between;
+                    align-items: center;
+                    margin-bottom: 16px;
+                    border-bottom: 1px solid var(--card-border, #ccc);
+                    padding-bottom: 10px;
+                }
+                
+                .title {
+                    margin: 0;
+                    color: var(--text, #333);
+                    flex: 1;
+                }
+                
+                .close-btn {
+                    background: none;
+                    border: none;
+                    font-size: 24px;
+                    cursor: pointer;
+                    color: var(--muted, #666);
+                }
+                
+                .close-btn:hover {
+                    color: var(--accent, #e44f2b);
+                }
+                
+                .content {
+                    margin-bottom: 16px;
+                    color: var(--text, #333);
+                }
+                
+                .footer {
+                    display: flex;
+                    justify-content: flex-end;
+                    gap: 8px;
+                    border-top: 1px solid var(--card-border, #ccc);
+                    padding-top: 10px;
+                }
+            &lt;/style&gt;
+            
+            &lt;div class="overlay"&gt;
+                &lt;div class="modal"&gt;
+                    &lt;div class="header"&gt;
+                        &lt;h2 class="title"&gt;${title}&lt;/h2&gt;
+                        &lt;button class="close-btn"&gt;×&lt;/button&gt;
+                    &lt;/div&gt;
+                    &lt;div class="content"&gt;
+                        &lt;slot&gt;Default modal content...&lt;/slot&gt;
+                    &lt;/div&gt;
+                    &lt;div class="footer"&gt;
+                        &lt;slot name="footer"&gt;
+                            &lt;button class="cancel-btn"&gt;Cancel&lt;/button&gt;
+                            &lt;button class="confirm-btn"&gt;Confirm&lt;/button&gt;
+                        &lt;/slot&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+        `;
+    }
+    
+    setupEventListeners() {
+        const overlay = this.shadowRoot.querySelector('.overlay');
+        const closeBtn = this.shadowRoot.querySelector('.close-btn');
+        
+        overlay.addEventListener('click', (e) => {
+            if (e.target === overlay) {
+                this.close();
+            }
+        });
+        
+        closeBtn.addEventListener('click', () => this.close());
+        
+        // Event delegation for footer buttons
+        this.shadowRoot.addEventListener('click', (e) => {
+            if (e.target.classList.contains('cancel-btn')) {
+                this.dispatchEvent(new CustomEvent('cancel'));
+                this.close();
+            }
+            if (e.target.classList.contains('confirm-btn')) {
+                this.dispatchEvent(new CustomEvent('confirm'));
+                this.close();
+            }
+        });
+    }
+    
+    open() {
+        this.setAttribute('open', '');
+    }
+    
+    close() {
+        this.removeAttribute('open');
+    }
+    
+    toggleModal() {
+        const overlay = this.shadowRoot.querySelector('.overlay');
+        if (this._isOpen) {
+            overlay.classList.add('open');
+        } else {
+            overlay.classList.remove('open');
+        }
+    }
+}
+
+customElements.define('custom-modal', CustomModal);</code></pre>
+
+            <div class="demo-container">
+                <h3>Demo Modal Component</h3>
+                <custom-modal id="demoModal" title="Demo Modal">
+                    <p>Ini adalah konten modal yang menggunakan Web Component.</p>
+                    <p>Modal ini fully encapsulated dan reusable!</p>
+                    
+                    <div slot="footer">
+                        <button style="background: var(--muted);">Custom Button 1</button>
+                        <button style="background: var(--accent); color: white;">Custom Button 2</button>
+                    </div>
+                </custom-modal>
+                
+                <div class="demo-controls">
+                    <button onclick="openModal()">Buka Modal</button>
+                    <button onclick="closeModal()">Tutup Modal</button>
+                    <button onclick="changeModalTitle()">Ubah Judul Modal</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="integrasi-js-css">
+            <h2>6. Integrasi dengan JavaScript & CSS</h2>
+            
+            <h3>CSS Custom Properties (Variables)</h3>
+            <pre><code>class ThemedComponent extends HTMLElement {
+    constructor() {
+        super();
+        this.attachShadow({ mode: 'open' });
+    }
+    
+    connectedCallback() {
+        this.render();
+    }
+    
+    render() {
+        this.shadowRoot.innerHTML = `
+            &lt;style&gt;
+                :host {
+                    --primary-color: #e44f2b;
+                    --secondary-color: #58a6ff;
+                    --padding: 16px;
+                    --border-radius: 8px;
+                }
+                
+                .themed-box {
+                    padding: var(--padding);
+                    border: 2px solid var(--primary-color, #e44f2b);
+                    border-radius: var(--border-radius, 8px);
+                    background: linear-gradient(135deg, var(--primary-color, #e44f2b), var(--secondary-color, #58a6ff));
+                    color: white;
+                    text-align: center;
+                    margin: 10px 0;
+                }
+            &lt;/style&gt;
+            &lt;div class="themed-box"&gt;
+                &lt;slot&gt;Themed Component&lt;/slot&gt;
+            &lt;/div&gt;
+        `;
+    }
+}
+
+customElements.define('themed-component', ThemedComponent);</code></pre>
+
+            <div class="demo-container">
+                <h3>Demo CSS Custom Properties</h3>
+                <themed-component>Default Theme</themed-component>
+                <themed-component style="--primary-color: #7ee787; --secondary-color: #4ecdc4;">Green Theme</themed-component>
+                <themed-component style="--primary-color: #ffd93d; --secondary-color: #ff6b6b; --padding: 24px;">Yellow Theme</themed-component>
+                
+                <div class="demo-controls">
+                    <button onclick="changeTheme('purple')">Purple Theme</button>
+                    <button onclick="changeTheme('blue')">Blue Theme</button>
+                    <button onclick="resetThemes()">Reset Themes</button>
+                </div>
+            </div>
+
+            <h3>JavaScript Methods & Properties</h3>
+            <pre><code>class InteractiveComponent extends HTMLElement {
+    constructor() {
+        super();
+        this.attachShadow({ mode: 'open' });
+        this._clickCount = 0;
+    }
+    
+    connectedCallback() {
+        this.render();
+        this.setupEventListeners();
+    }
+    
+    // Public method
+    increment() {
+        this._clickCount++;
+        this.render();
+    }
+    
+    // Public property
+    get clickCount() {
+        return this._clickCount;
+    }
+    
+    set clickCount(value) {
+        this._clickCount = value;
+        this.render();
+    }
+    
+    render() {
+        this.shadowRoot.innerHTML = `
+            &lt;style&gt;
+                .interactive {
+                    padding: 16px;
+                    border: 2px solid var(--accent);
+                    border-radius: 8px;
+                    text-align: center;
+                    cursor: pointer;
+                    background: rgba(228, 79, 43, 0.1);
+                    transition: all 0.3s ease;
+                }
+                .interactive:hover {
+                    background: rgba(228, 79, 43, 0.2);
+                    transform: translateY(-2px);
+                }
+            &lt;/style&gt;
+            &lt;div class="interactive"&gt;
+                &lt;h4&gt;Interactive Component&lt;/h4&gt;
+                &lt;p&gt;Clicked: ${this._clickCount} times&lt;/p&gt;
+                &lt;button&gt;Click Me!&lt;/button&gt;
+            &lt;/div&gt;
+        `;
+    }
+    
+    setupEventListeners() {
+        this.shadowRoot.querySelector('button').addEventListener('click', () => {
+            this.increment();
+            this.dispatchEvent(new CustomEvent('count-changed', {
+                detail: { count: this._clickCount },
+                bubbles: true
+            }));
+        });
+    }
+}
+
+customElements.define('interactive-component', InteractiveComponent);</code></pre>
+
+            <div class="demo-container">
+                <h3>Demo JavaScript Integration</h3>
+                <interactive-component id="interactiveComp"></interactive-component>
+                <div class="demo-controls">
+                    <button onclick="incrementComponent()">Increment dari Luar</button>
+                    <button onclick="resetComponent()">Reset Counter</button>
+                    <button onclick="showComponentCount()">Show Count Value</button>
+                </div>
+                <div id="componentEvents" style="margin-top: 10px; padding: 10px; background: rgba(88, 166, 255, 0.1); border-radius: 4px;">
+                    Event logs akan muncul di sini...
+                </div>
+            </div>
+        </section>
+
+        <section id="best-practices">
+            <h2>7. Best Practices & Patterns</h2>
+            
+            <h3>Naming Convention</h3>
+            <pre><code>// Harus mengandung hyphen
+customElements.define('user-profile', UserProfile);      // ✅ Good
+customElements.define('data-table', DataTable);          // ✅ Good
+customElements.define('button', CustomButton);           // ❌ Bad (no hyphen)
+customElements.define('myComponent', MyComponent);       // ❌ Bad (camelCase)</code></pre>
+
+            <h3>Performance Considerations</h3>
+            <pre><code>// Gunakan connectedCallback untuk heavy operations
+class OptimizedComponent extends HTMLElement {
+    constructor() {
+        super();
+        // Light operations only in constructor
+        this.attachShadow({ mode: 'open' });
+    }
+    
+    connectedCallback() {
+        // Heavy operations here (API calls, DOM manipulations)
+        this.fetchData().then(data => this.render(data));
+    }
+    
+    disconnectedCallback() {
+        // Cleanup event listeners, intervals, etc.
+        this.cleanup();
+    }
+}</code></pre>
+
+            <h3>Accessibility</h3>
+            <pre><code>class AccessibleComponent extends HTMLElement {
+    connectedCallback() {
+        this.setAttribute('role', 'button');
+        this.setAttribute('tabindex', '0');
+        this.setAttribute('aria-label', 'Custom button component');
+        
+        this.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                this.handleClick();
+            }
+        });
+    }
+}</code></pre>
+        </section>
+    </main>
+
+    <aside>
+        <h3>Tips Penting</h3>
+        <ul>
+            <li>Selalu gunakan hyphen dalam nama custom element</li>
+            <li>Gunakan shadow DOM untuk encapsulation yang baik</li>
+            <li>Implementasi lifecycle callbacks dengan benar</li>
+            <li>Gunakan CSS custom properties untuk theming</li>
+            <li>Dispatch custom events untuk komunikasi</li>
+            <li>Perhatikan accessibility dari komponen</li>
+            <li>Test di berbagai browser</li>
+            <li>Dokumentasi props, methods, dan events komponen</li>
+        </ul>
+    </aside>
+
+    <footer>
+        <p>&copy; 2025 Panduan Komponen Web & Integrasi by BlackCat. Semua hak dilindungi.</p>
+    </footer>
+
+    <script>
+        // 1. Custom Elements Dasar
+        class SimpleGreeting extends HTMLElement {
+            constructor() {
+                super();
+                this.innerHTML = `<h3 style="color: var(--accent);">Hello, World!</h3>`;
+            }
+        }
+        customElements.define('simple-greeting', SimpleGreeting);
+
+        class PersonalizedGreeting extends HTMLElement {
+            static get observedAttributes() {
+                return ['name', 'mood'];
+            }
+            
+            constructor() {
+                super();
+                this.attachShadow({ mode: 'open' });
+            }
+            
+            connectedCallback() {
+                this.render();
+            }
+            
+            attributeChangedCallback(name, oldValue, newValue) {
+                this.render();
+            }
+            
+            render() {
+                const name = this.getAttribute('name') || 'Stranger';
+                const mood = this.getAttribute('mood') || 'happy';
+                this.shadowRoot.innerHTML = `
+                    <style>
+                        .greeting {
+                            padding: 1rem;
+                            border: 2px solid var(--accent);
+                            border-radius: 8px;
+                            background: rgba(228, 79, 43, 0.1);
+                            margin: 10px 0;
+                        }
+                        h3 {
+                            color: var(--accent);
+                            margin-top: 0;
+                        }
+                    </style>
+                    <div class="greeting">
+                        <h3>Hello, ${name}!</h3>
+                        <p>You look ${mood} today!</p>
+                    </div>
+                `;
+            }
+        }
+        customElements.define('personalized-greeting', PersonalizedGreeting);
+
+        // 2. Shadow DOM Component
+        class ShadowCard extends HTMLElement {
+            constructor() {
+                super();
+                this.attachShadow({ mode: 'open' });
+                
+                this.shadowRoot.innerHTML = `
+                    <style>
+                        .card {
+                            border: 1px solid var(--card-border);
+                            border-radius: 8px;
+                            padding: 16px;
+                            margin: 10px 0;
+                            background: var(--panel);
+                            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+                        }
+                        .title {
+                            color: var(--accent);
+                            margin-top: 0;
+                        }
+                        ::slotted(p) {
+                            color: var(--muted);
+                        }
+                    </style>
+                    <div class="card">
+                        <h3 class="title"><slot name="title">Default Title</slot></h3>
+                        <div class="content"><slot>Default content...</slot></div>
+                    </div>
+                `;
+            }
+        }
+        customElements.define('shadow-card', ShadowCard);
+
+        // 3. Lifecycle Demo Component
+        class LifecycleDemo extends HTMLElement {
+            constructor() {
+                super();
+                console.log('LifecycleDemo: Constructor called');
+                this.counter = 0;
+            }
+            
+            connectedCallback() {
+                console.log('LifecycleDemo: Element added to DOM');
+                this.render();
+            }
+            
+            disconnectedCallback() {
+                console.log('LifecycleDemo: Element removed from DOM');
+            }
+            
+            attributeChangedCallback(name, oldValue, newValue) {
+                console.log(`LifecycleDemo: Attribute ${name} changed from ${oldValue} to ${newValue}`);
+                this.render();
+            }
+            
+            static get observedAttributes() {
+                return ['data-count'];
+            }
+            
+            render() {
+                this.innerHTML = `<div style="padding: 16px; border: 1px solid var(--link); border-radius: 8px; margin: 10px 0;">
+                    <h4>Lifecycle Demo</h4>
+                    <p>Counter: ${this.getAttribute('data-count') || 0}</p>
+                    <button onclick="this.getRootNode().host.increment()" style="background: var(--link); color: white; border: none; padding: 8px 16px; border-radius: 4px; cursor: pointer;">Increment</button>
+                </div>`;
+            }
+            
+            increment() {
+                this.counter++;
+                this.setAttribute('data-count', this.counter);
+            }
+        }
+        customElements.define('lifecycle-demo', LifecycleDemo);
+
+        // 4. Modal Component
+        class CustomModal extends HTMLElement {
+            constructor() {
+                super();
+                this.attachShadow({ mode: 'open' });
+                this._isOpen = false;
+            }
+            
+            connectedCallback() {
+                this.render();
+                this.setupEventListeners();
+            }
+            
+            static get observedAttributes() {
+                return ['open', 'title'];
+            }
+            
+            attributeChangedCallback(name, oldValue, newValue) {
+                if (name === 'open') {
+                    this._isOpen = newValue !== null;
+                    this.toggleModal();
+                }
+                if (name === 'title') {
+                    this.render();
+                }
+            }
+            
+            render() {
+                const title = this.getAttribute('title') || 'Modal Title';
+                
+                this.shadowRoot.innerHTML = `
+                    <style>
+                        :host {
+                            display: block;
+                        }
+                        
+                        .overlay {
+                            position: fixed;
+                            top: 0;
+                            left: 0;
+                            width: 100%;
+                            height: 100%;
+                            background: rgba(0, 0, 0, 0.5);
+                            display: none;
+                            justify-content: center;
+                            align-items: center;
+                            z-index: 1000;
+                        }
+                        
+                        .overlay.open {
+                            display: flex;
+                        }
+                        
+                        .modal {
+                            background: var(--panel);
+                            border-radius: 8px;
+                            padding: 20px;
+                            min-width: 300px;
+                            max-width: 500px;
+                            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+                            border: 1px solid var(--card-border);
+                        }
+                        
+                        .header {
+                            display: flex;
+                            justify-content: space-between;
+                            align-items: center;
+                            margin-bottom: 16px;
+                            border-bottom: 1px solid var(--card-border);
+                            padding-bottom: 10px;
+                        }
+                        
+                        .title {
+                            margin: 0;
+                            color: var(--text);
+                            flex: 1;
+                        }
+                        
+                        .close-btn {
+                            background: none;
+                            border: none;
+                            font-size: 24px;
+                            cursor: pointer;
+                            color: var(--muted);
+                            padding: 0;
+                            width: 30px;
+                            height: 30px;
+                            display: flex;
+                            align-items: center;
+                            justify-content: center;
+                        }
+                        
+                        .close-btn:hover {
+                            color: var(--accent);
+                        }
+                        
+                        .content {
+                            margin-bottom: 16px;
+                            color: var(--text);
+                        }
+                        
+                        .footer {
+                            display: flex;
+                            justify-content: flex-end;
+                            gap: 8px;
+                            border-top: 1px solid var(--card-border);
+                            padding-top: 10px;
+                        }
+                        
+                        .footer button {
+                            padding: 8px 16px;
+                            border: none;
+                            border-radius: 4px;
+                            cursor: pointer;
+                        }
+                    </style>
+                    
+                    <div class="overlay">
+                        <div class="modal">
+                            <div class="header">
+                                <h2 class="title">${title}</h2>
+                                <button class="close-btn">×</button>
+                            </div>
+                            <div class="content">
+                                <slot>Default modal content...</slot>
+                            </div>
+                            <div class="footer">
+                                <slot name="footer">
+                                    <button class="cancel-btn" style="background: var(--muted); color: white;">Cancel</button>
+                                    <button class="confirm-btn" style="background: var(--accent); color: white;">Confirm</button>
+                                </slot>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+            
+            setupEventListeners() {
+                const overlay = this.shadowRoot.querySelector('.overlay');
+                const closeBtn = this.shadowRoot.querySelector('.close-btn');
+                
+                overlay.addEventListener('click', (e) => {
+                    if (e.target === overlay) {
+                        this.close();
+                    }
+                });
+                
+                closeBtn.addEventListener('click', () => this.close());
+                
+                this.shadowRoot.addEventListener('click', (e) => {
+                    if (e.target.classList.contains('cancel-btn')) {
+                        this.dispatchEvent(new CustomEvent('cancel'));
+                        this.close();
+                    }
+                    if (e.target.classList.contains('confirm-btn')) {
+                        this.dispatchEvent(new CustomEvent('confirm'));
+                        this.close();
+                    }
+                });
+            }
+            
+            open() {
+                this.setAttribute('open', '');
+            }
+            
+            close() {
+                this.removeAttribute('open');
+            }
+            
+            toggleModal() {
+                const overlay = this.shadowRoot.querySelector('.overlay');
+                if (this._isOpen) {
+                    overlay.classList.add('open');
+                } else {
+                    overlay.classList.remove('open');
+                }
+            }
+        }
+        customElements.define('custom-modal', CustomModal);
+
+        // 5. Themed Component
+        class ThemedComponent extends HTMLElement {
+            constructor() {
+                super();
+                this.attachShadow({ mode: 'open' });
+            }
+            
+            connectedCallback() {
+                this.render();
+            }
+            
+            render() {
+                this.shadowRoot.innerHTML = `
+                    <style>
+                        :host {
+                            --primary-color: #e44f2b;
+                            --secondary-color: #58a6ff;
+                            --padding: 16px;
+                            --border-radius: 8px;
+                            display: block;
+                            margin: 10px 0;
+                        }
+                        
+                        .themed-box {
+                            padding: var(--padding);
+                            border: 2px solid var(--primary-color, #e44f2b);
+                            border-radius: var(--border-radius, 8px);
+                            background: linear-gradient(135deg, var(--primary-color, #e44f2b), var(--secondary-color, #58a6ff));
+                            color: white;
+                            text-align: center;
+                            font-weight: bold;
+                        }
+                    </style>
+                    <div class="themed-box">
+                        <slot>Themed Component</slot>
+                    </div>
+                `;
+            }
+        }
+        customElements.define('themed-component', ThemedComponent);
+
+        // 6. Interactive Component
+        class InteractiveComponent extends HTMLElement {
+            constructor() {
+                super();
+                this.attachShadow({ mode: 'open' });
+                this._clickCount = 0;
+            }
+            
+            connectedCallback() {
+                this.render();
+                this.setupEventListeners();
+            }
+            
+            increment() {
+                this._clickCount++;
+                this.render();
+                this.setupEventListeners();
+            }
+            
+            get clickCount() {
+                return this._clickCount;
+            }
+            
+            set clickCount(value) {
+                this._clickCount = value;
+                this.render();
+                this.setupEventListeners();
+            }
+            
+            render() {
+                this.shadowRoot.innerHTML = `
+                    <style>
+                        .interactive {
+                            padding: 16px;
+                            border: 2px solid var(--accent);
+                            border-radius: 8px;
+                            text-align: center;
+                            cursor: pointer;
+                            background: rgba(228, 79, 43, 0.1);
+                            transition: all 0.3s ease;
+                            margin: 10px 0;
+                        }
+                        .interactive:hover {
+                            background: rgba(228, 79, 43, 0.2);
+                            transform: translateY(-2px);
+                        }
+                        button {
+                            background: var(--accent);
+                            color: white;
+                            border: none;
+                            padding: 8px 16px;
+                            border-radius: 4px;
+                            cursor: pointer;
+                            margin-top: 10px;
+                        }
+                    </style>
+                    <div class="interactive">
+                        <h4>Interactive Component</h4>
+                        <p>Clicked: ${this._clickCount} times</p>
+                        <button>Click Me!</button>
+                    </div>
+                `;
+            }
+            
+            setupEventListeners() {
+                const button = this.shadowRoot.querySelector('button');
+                if (button) {
+                    button.addEventListener('click', () => {
+                        this.increment();
+                        this.dispatchEvent(new CustomEvent('count-changed', {
+                            detail: { count: this._clickCount },
+                            bubbles: true
+                        }));
+                    });
+                }
+            }
+        }
+        customElements.define('interactive-component', InteractiveComponent);
+
+        // Demo Functions
+        function createNewGreeting() {
+            const greeting = document.createElement('simple-greeting');
+            document.querySelector('#custom-elements .demo-container').appendChild(greeting);
+        }
+
+        function updateGreeting() {
+            const name = document.getElementById('userName').value;
+            const mood = document.getElementById('userMood').value;
+            const greeting = document.querySelector('personalized-greeting');
+            greeting.setAttribute('name', name);
+            greeting.setAttribute('mood', mood);
+        }
+
+        function createUserCard(role) {
+            const template = document.getElementById('user-card-template');
+            const clone = template.content.cloneNode(true);
+            const demoArea = document.getElementById('template-demo-area');
+            
+            // Set slot content
+            const avatarSlot = clone.querySelector('slot[name="avatar"]');
+            const nameSlot = clone.querySelector('slot[name="name"]');
+            const roleSlot = clone.querySelector('slot[name="role"]');
+            
+            avatarSlot.textContent = role.charAt(0);
+            nameSlot.textContent = `${role} User`;
+            roleSlot.textContent = role;
+            
+            demoArea.appendChild(clone);
+        }
+
+        function addLifecycleElement() {
+            const element = document.createElement('lifecycle-demo');
+            element.setAttribute('data-count', '0');
+            document.querySelector('#lifecycle-callbacks .demo-container').appendChild(element);
+        }
+
+        function removeLifecycleElement() {
+            const container = document.querySelector('#lifecycle-callbacks .demo-container');
+            const elements = container.querySelectorAll('lifecycle-demo');
+            if (elements.length > 0) {
+                elements[elements.length - 1].remove();
+            }
+        }
+
+        function updateLifecycleAttribute() {
+            const element = document.querySelector('lifecycle-demo');
+            if (element) {
+                const currentCount = parseInt(element.getAttribute('data-count') || '0');
+                element.setAttribute('data-count', (currentCount + 1).toString());
+            }
+        }
+
+        function openModal() {
+            document.getElementById('demoModal').open();
+        }
+
+        function closeModal() {
+            document.getElementById('demoModal').close();
+        }
+
+        function changeModalTitle() {
+            const modal = document.getElementById('demoModal');
+            const titles = ['Demo Modal', 'New Title', 'Web Component', 'Custom Modal'];
+            const randomTitle = titles[Math.floor(Math.random() * titles.length)];
+            modal.setAttribute('title', randomTitle);
+        }
+
+        function changeTheme(color) {
+            const themes = {
+                purple: { primary: '#8a2be2', secondary: '#da70d6' },
+                blue: { primary: '#1e90ff', secondary: '#00bfff' },
+                green: { primary: '#32cd32', secondary: '#90ee90' }
+            };
+            
+            const theme = themes[color];
+            if (theme) {
+                const components = document.querySelectorAll('themed-component');
+                components.forEach(comp => {
+                    comp.style.setProperty('--primary-color', theme.primary);
+                    comp.style.setProperty('--secondary-color', theme.secondary);
+                });
+            }
+        }
+
+        function resetThemes() {
+            const components = document.querySelectorAll('themed-component');
+            components.forEach(comp => {
+                comp.style.removeProperty('--primary-color');
+                comp.style.removeProperty('--secondary-color');
+            });
+        }
+
+        function incrementComponent() {
+            const comp = document.getElementById('interactiveComp');
+            comp.increment();
+        }
+
+        function resetComponent() {
+            const comp = document.getElementById('interactiveComp');
+            comp.clickCount = 0;
+        }
+
+        function showComponentCount() {
+            const comp = document.getElementById('interactiveComp');
+            alert(`Current count: ${comp.clickCount}`);
+        }
+
+        // Event listener for interactive component
+        document.addEventListener('count-changed', (e) => {
+            const log = document.getElementById('componentEvents');
+            log.innerHTML = `Count changed event received: ${e.detail.count} clicks<br>` + log.innerHTML;
+        });
+
+        // Setup modal events
+        document.getElementById('demoModal').addEventListener('confirm', () => {
+            alert('Confirm button clicked!');
+        });
+
+        document.getElementById('demoModal').addEventListener('cancel', () => {
+            alert('Cancel button clicked!');
+        });
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Web Components demo initialized');
+        });
+    </script>
+</body>
+</html>

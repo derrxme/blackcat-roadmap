@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/content/css-content/style.css">
+    <title>Audio & Video HTML - BlackCat</title>
+</head>
+<body>
+    <header>
+        <h1>Audio & Video HTML5 - BlackCat</h1>
+        <p>Panduan lengkap tentang menyematkan media dengan tag audio dan video, kontrol native, dan fallback</p>
+    </header>
+
+    <nav>
+        <h1>Black<span>Cat</span></h1>
+        <ul>
+            <li><a href="/index.html">Home</a></li>
+            <li><a href="/html/html5.html">Back</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <article id="pengenalan">
+            <h2>Pengenalan Audio & Video HTML5</h2>
+            <p>HTML5 memperkenalkan elemen <code>&lt;audio&gt;</code> dan <code>&lt;video&gt;</code> untuk menyematkan media tanpa memerlukan plugin eksternal seperti Flash.</p>
+        </article>
+
+        <section id="elemen-audio">
+            <h2>1. Elemen Audio</h2>
+            <p>Elemen <code>&lt;audio&gt;</code> digunakan untuk menyematkan konten audio.</p>
+            
+            <h3>Audio Dasar</h3>
+            <pre><code>&lt;audio src="audio/music.mp3" controls&gt;
+    Browser Anda tidak mendukung elemen audio.
+&lt;/audio&gt;</code></pre>
+            
+            <h3>Audio dengan Multiple Sources</h3>
+            <pre><code>&lt;audio controls&gt;
+    &lt;source src="audio/music.mp3" type="audio/mpeg"&gt;
+    &lt;source src="audio/music.ogg" type="audio/ogg"&gt;
+    &lt;source src="audio/music.wav" type="audio/wav"&gt;
+    Browser Anda tidak mendukung elemen audio.
+&lt;/audio&gt;</code></pre>
+            
+            <h3>Audio dengan Semua Atribut</h3>
+            <pre><code>&lt;audio 
+    controls 
+    autoplay 
+    loop 
+    muted 
+    preload="metadata"&gt;
+    &lt;source src="audio/effect.mp3" type="audio/mpeg"&gt;
+    Browser Anda tidak mendukung elemen audio.
+&lt;/audio&gt;</code></pre>
+        </section>
+
+        <section id="elemen-video">
+            <h2>2. Elemen Video</h2>
+            <p>Elemen <code>&lt;video&gt;</code> digunakan untuk menyematkan konten video.</p>
+            
+            <h3>Video Dasar</h3>
+            <pre><code>&lt;video src="video/trailer.mp4" controls width="640"&gt;
+    Browser Anda tidak mendukung elemen video.
+&lt;/video&gt;</code></pre>
+            
+            <h3>Video dengan Multiple Sources</h3>
+            <pre><code>&lt;video controls width="640" height="360" poster="images/thumbnail.jpg"&gt;
+    &lt;source src="video/movie.mp4" type="video/mp4"&gt;
+    &lt;source src="video/movie.webm" type="video/webm"&gt;
+    &lt;source src="video/movie.ogv" type="video/ogg"&gt;
+    Browser Anda tidak mendukung elemen video.
+&lt;/video&gt;</code></pre>
+            
+            <h3>Video dengan Semua Atribut</h3>
+            <pre><code>&lt;video
+    controls
+    autoplay
+    loop
+    muted
+    preload="auto"
+    width="800"
+    height="450"
+    poster="images/preview.jpg"&gt;
+    &lt;source src="video/presentation.mp4" type="video/mp4"&gt;
+    &lt;track src="subtitles/id.vtt" kind="subtitles" srclang="id" label="Indonesia"&gt;
+    Browser Anda tidak mendukung elemen video.
+&lt;/video&gt;</code></pre>
+        </section>
+
+        <section id="atribut-media">
+            <h2>3. Atribut Media</h2>
+            
+            <h3>Atribut Umum (Audio & Video)</h3>
+            <pre><code>&lt;audio|video
+    controls           <!-- Menampilkan kontrol pemutar -->
+    autoplay           <!-- Memutar otomatis -->
+    loop               <!-- Mengulang pemutaran -->
+    muted              <!-- Mode diam -->
+    preload="none|metadata|auto"&gt;
+    <!-- none: tidak preload -->
+    <!-- metadata: preload metadata saja -->
+    <!-- auto: preload seluruh file -->
+&lt;/audio|video&gt;</code></pre>
+            
+            <h3>Atribut Khusus Video</h3>
+            <pre><code>&lt;video
+    width="640"        <!-- Lebar video -->
+    height="360"       <!-- Tinggi video -->
+    poster="image.jpg" <!-- Gambar thumbnail -->
+    playsinline        <!-- Video inline di mobile -->
+    crossorigin="anonymous"&gt; <!-- Untuk CORS -->
+&lt;/video&gt;</code></pre>
+        </section>
+
+        <section id="format-media">
+            <h2>4. Format Media yang Didukung</h2>
+            
+            <h3>Format Audio</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Format</th>
+                        <th>Type</th>
+                        <th>Browser Support</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>MP3</td>
+                        <td>audio/mpeg</td>
+                        <td>Semua browser modern</td>
+                    </tr>
+                    <tr>
+                        <td>WAV</td>
+                        <td>audio/wav</td>
+                        <td>Semua browser modern</td>
+                    </tr>
+                    <tr>
+                        <td>OGG</td>
+                        <td>audio/ogg</td>
+                        <td>Firefox, Chrome, Opera</td>
+                    </tr>
+                    <tr>
+                        <td>AAC</td>
+                        <td>audio/aac</td>
+                        <td>Safari, Chrome, Edge</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <h3>Format Video</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Format</th>
+                        <th>Type</th>
+                        <th>Browser Support</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>MP4</td>
+                        <td>video/mp4</td>
+                        <td>Semua browser modern</td>
+                    </tr>
+                    <tr>
+                        <td>WebM</td>
+                        <td>video/webm</td>
+                        <td>Chrome, Firefox, Opera</td>
+                    </tr>
+                    <tr>
+                        <td>OGG</td>
+                        <td>video/ogg</td>
+                        <td>Firefox, Chrome, Opera</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="track-subtitles">
+            <h2>5. Track & Subtitles</h2>
+            <p>Elemen <code>&lt;track&gt;</code> digunakan untuk menambahkan teks track seperti subtitle, caption, atau deskripsi.</p>
+            
+            <h3>Jenis Track</h3>
+            <pre><code>&lt;video controls&gt;
+    &lt;source src="video/movie.mp4" type="video/mp4"&gt;
+    &lt;track src="subtitles/en.vtt" kind="subtitles" srclang="en" label="English"&gt;
+    &lt;track src="subtitles/id.vtt" kind="subtitles" srclang="id" label="Indonesia" default&gt;
+    &lt;track src="captions/en.vtt" kind="captions" srclang="en" label="English Captions"&gt;
+    &lt;track src="descriptions/en.vtt" kind="descriptions" srclang="en"&gt;
+    &lt;track src="chapters/en.vtt" kind="chapters" srclang="en"&gt;
+&lt;/video&gt;</code></pre>
+            
+            <h3>Format WebVTT (.vtt)</h3>
+            <pre><code>WEBVTT
+
+00:00:01.000 --&gt; 00:00:04.000
+Halo, selamat datang di video tutorial ini.
+
+00:00:05.000 --&gt; 00:00:09.000
+Hari ini kita akan belajar tentang HTML5 Media.
+
+00:00:10.000 --&gt; 00:00:15.000
+Mari kita mulai dengan elemen &lt;b&gt;audio&lt;/b&gt; dan &lt;b&gt;video&lt;/b&gt;.</code></pre>
+        </section>
+
+        <section id="fallback-strategies">
+            <h2>6. Strategi Fallback</h2>
+            
+            <h3>Fallback Multiple Sources</h3>
+            <pre><code>&lt;video controls&gt;
+    &lt;!-- Prioritas: MP4 -> WebM -> OGV --&gt;
+    &lt;source src="video/trailer.mp4" type="video/mp4"&gt;
+    &lt;source src="video/trailer.webm" type="video/webm"&gt;
+    &lt;source src="video/trailer.ogv" type="video/ogg"&gt;
+    
+    &lt;!-- Fallback 1: Flash Player --&gt;
+    &lt;object type="application/x-shockwave-flash" data="player.swf"&gt;
+        &lt;param name="movie" value="player.swf"&gt;
+        &lt;param name="flashvars" value="file=video/trailer.mp4"&gt;
+        
+        &lt;!-- Fallback 2: Download Link --&gt;
+        &lt;a href="video/trailer.mp4"&gt;Download Video&lt;/a&gt;
+    &lt;/object&gt;
+&lt;/video&gt;</code></pre>
+            
+            <h3>Fallback dengan Pesan Custom</h3>
+            <pre><code>&lt;audio controls&gt;
+    &lt;source src="audio/song.mp3" type="audio/mpeg"&gt;
+    &lt;source src="audio/song.ogg" type="audio/ogg"&gt;
+    
+    &lt;div class="audio-fallback"&gt;
+        &lt;p&gt;Maaf, browser Anda tidak mendukung pemutar audio.&lt;/p&gt;
+        &lt;p&gt;Silakan &lt;a href="audio/song.mp3"&gt;download audio&lt;/a&gt; atau 
+           gunakan browser modern.&lt;/p&gt;
+    &lt;/div&gt;
+&lt;/audio&gt;</code></pre>
+            
+            <h3>Deteksi Support dengan JavaScript</h3>
+            <pre><code>&lt;script&gt;
+// Deteksi support audio
+var audio = document.createElement('audio');
+var audioSupport = !!audio.canPlayType;
+
+// Deteksi support format
+var mp3Support = !!audio.canPlayType('audio/mpeg');
+var oggSupport = !!audio.canPlayType('audio/ogg; codecs="vorbis"');
+
+if (!audioSupport) {
+    document.getElementById('audio-player').innerHTML = 
+        '&lt;p&gt;Browser tidak mendukung audio HTML5&lt;/p&gt;';
+}
+&lt;/script&gt;</code></pre>
+        </section>
+
+        <section id="javascript-control">
+            <h2>7. Kontrol dengan JavaScript</h2>
+            
+            <h3>Methods Dasar</h3>
+            <pre><code>// Mendapatkan elemen
+var video = document.getElementById('myVideo');
+
+// Methods kontrol
+video.play();          // Memutar
+video.pause();         // Menjeda
+video.load();          // Memuat ulang
+video.canPlayType('video/mp4'); // Cek support format
+
+// Properties
+video.currentTime = 30; // Lompat ke detik ke-30
+video.volume = 0.5;     // Set volume 50%
+video.playbackRate = 1.5; // Kecepatan 1.5x</code></pre>
+            
+            <h3>Event Handling</h3>
+            <pre><code>video.addEventListener('loadeddata', function() {
+    console.log('Video telah dimuat');
+});
+
+video.addEventListener('timeupdate', function() {
+    var progress = (video.currentTime / video.duration) * 100;
+    document.getElementById('progress').style.width = progress + '%';
+});
+
+video.addEventListener('ended', function() {
+    console.log('Video selesai diputar');
+});</code></pre>
+            
+            <h3>Custom Controls</h3>
+            <pre><code>&lt;video id="customVideo" src="video.mp4"&gt;&lt;/video&gt;
+&lt;div class="custom-controls"&gt;
+    &lt;button onclick="playPause()"&gt;Play/Pause&lt;/button&gt;
+    &lt;input type="range" id="volume" onchange="setVolume(this.value)"&gt;
+    &lt;span id="time"&gt;0:00 / 0:00&lt;/span&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+function playPause() {
+    var video = document.getElementById('customVideo');
+    if (video.paused) {
+        video.play();
+    } else {
+        video.pause();
+    }
+}
+
+function setVolume(value) {
+    document.getElementById('customVideo').volume = value;
+}
+&lt;/script&gt;</code></pre>
+        </section>
+
+        <section id="contoh-praktis">
+            <h2>8. Contoh Praktis</h2>
+            
+            <h3>Audio Player Sederhana</h3>
+            <pre><code>&lt;div class="audio-player"&gt;
+    &lt;audio id="mainAudio"&gt;
+        &lt;source src="music/song.mp3" type="audio/mpeg"&gt;
+        &lt;source src="music/song.ogg" type="audio/ogg"&gt;
+        Browser Anda tidak mendukung audio HTML5.
+    &lt;/audio&gt;
+    
+    &lt;div class="controls"&gt;
+        &lt;button onclick="document.getElementById('mainAudio').play()"&gt;
+            ▶ Play
+        &lt;/button&gt;
+        &lt;button onclick="document.getElementById('mainAudio').pause()"&gt;
+            ⏸ Pause
+        &lt;/button&gt;
+        &lt;button onclick="document.getElementById('mainAudio').volume += 0.1"&gt;
+            🔈 Volume +
+        &lt;/button&gt;
+        &lt;button onclick="document.getElementById('mainAudio').volume -= 0.1"&gt;
+            🔉 Volume -
+        &lt;/button&gt;
+    &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            
+            <h3>Video Gallery</h3>
+            <pre><code>&lt;div class="video-gallery"&gt;
+    &lt;div class="video-item"&gt;
+        &lt;video controls poster="thumb1.jpg"&gt;
+            &lt;source src="videos/video1.mp4" type="video/mp4"&gt;
+            &lt;track src="videos/sub1.vtt" kind="subtitles" srclang="id" label="Indonesia"&gt;
+        &lt;/video&gt;
+        &lt;h4&gt;Tutorial HTML5 Part 1&lt;/h4&gt;
+    &lt;/div&gt;
+    
+    &lt;div class="video-item"&gt;
+        &lt;video controls poster="thumb2.jpg"&gt;
+            &lt;source src="videos/video2.mp4" type="video/mp4"&gt;
+            &lt;track src="videos/sub2.vtt" kind="subtitles" srclang="id" label="Indonesia"&gt;
+        &lt;/video&gt;
+        &lt;h4&gt;Tutorial HTML5 Part 2&lt;/h4&gt;
+    &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            
+            <h3>Background Video</h3>
+            <pre><code>&lt;div class="hero-section"&gt;
+    &lt;video autoplay muted loop id="bgVideo"&gt;
+        &lt;source src="background.mp4" type="video/mp4"&gt;
+        &lt;source src="background.webm" type="video/webm"&gt;
+    &lt;/video&gt;
+    &lt;div class="hero-content"&gt;
+        &lt;h1&gt;Selamat Datang&lt;/h1&gt;
+        &lt;p&gt;Video background yang menarik&lt;/p&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;style&gt;
+.hero-section {
+    position: relative;
+    height: 100vh;
+    overflow: hidden;
+}
+
+#bgVideo {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    min-width: 100%;
+    min-height: 100%;
+    width: auto;
+    height: auto;
+    transform: translateX(-50%) translateY(-50%);
+    z-index: -1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    color: white;
+    text-align: center;
+}
+&lt;/style&gt;</code></pre>
+        </section>
+    </main>
+
+    <aside>
+        <h3>Tips Penting</h3>
+        <ul>
+            <li>Selalu sertakan multiple formats untuk kompatibilitas browser</li>
+            <li>Gunakan atribut <code>preload="metadata"</code> untuk menghemat bandwidth</li>
+            <li>Hindari <code>autoplay</code> untuk pengalaman pengguna yang baik</li>
+            <li>Sertakan subtitle untuk aksesibilitas</li>
+            <li>Optimalkan video untuk web (compression yang tepat)</li>
+            <li>Test di berbagai browser dan perangkat</li>
+            <li>Gunakan poster image yang menarik untuk video</li>
+        </ul>
+    </aside>
+
+    <footer>
+        <p>&copy; 2025 Panduan Audio & Video HTML5 by BlackCat. Semua hak dilindungi.</p>
+    </footer>
+</body>
+</html>

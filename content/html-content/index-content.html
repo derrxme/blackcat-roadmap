@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/content/css-content/style.css">
+    <title>Struktur Dokumen HTML</title>
+</head>
+<body>
+    <header>
+        <h1>Struktur Dokumen HTML5 - BlackCat</h1>
+        <p>Panduan lengkap tentang struktur dasar HTML dan elemen semantik</p>
+    </header>
+
+    <nav>
+        <h1>Black<span>Cat</span></h1>
+        <ul>
+            <li><a href="/index.html">Home</a></li>
+            <li><a href="/html/html5.html">Back</a></li>
+            
+        </ul>
+    </nav>
+
+    <main>
+        <article id="pengenalan">
+            <h2>Pengenalan Struktur HTML</h2>
+            <p>HTML (HyperText Markup Language) memiliki struktur yang terorganisir yang memungkinkan browser untuk menampilkan konten dengan benar. Struktur ini terdiri dari beberapa komponen penting yang akan kita bahas satu per satu.</p>
+        </article>
+
+        <section id="doctype">
+            <h2>1. DOCTYPE</h2>
+            <p>DOCTYPE adalah deklarasi yang memberitahu browser tentang versi HTML yang digunakan dalam dokumen.</p>
+            <pre><code>&lt;!DOCTYPE html&gt;</code></pre>
+            <p>Deklarasi ini harus selalu menjadi baris pertama dalam dokumen HTML. Untuk HTML5, kita menggunakan deklarasi sederhana di atas.</p>
+        </section>
+
+        <section id="root">
+            <h2>2. Elemen Root (&lt;html&gt;)</h2>
+            <p>Elemen &lt;html&gt; adalah elemen root yang membungkus seluruh konten halaman HTML.</p>
+            <pre><code>&lt;html lang="id"&gt;
+    ... seluruh konten HTML ...
+&lt;/html&gt;</code></pre>
+            <p>Atribut <code>lang</code> digunakan untuk menentukan bahasa dari dokumen, yang membantu dalam aksesibilitas dan SEO.</p>
+        </section>
+
+        <section id="head-body">
+            <h2>3. Elemen Head dan Body</h2>
+            
+            <h3>Elemen &lt;head&gt;</h3>
+            <p>Bagian head berisi metadata tentang dokumen, yang tidak ditampilkan langsung di halaman web.</p>
+            <pre><code>&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Judul Halaman&lt;/title&gt;
+&lt;/head&gt;</code></pre>
+            
+            <h3>Elemen &lt;body&gt;</h3>
+            <p>Bagian body berisi semua konten yang akan ditampilkan kepada pengguna.</p>
+            <pre><code>&lt;body&gt;
+    &lt;h1&gt;Judul Konten&lt;/h1&gt;
+    &lt;p&gt;Paragraf konten...&lt;/p&gt;
+&lt;/body&gt;</code></pre>
+        </section>
+
+        <section id="tag-dasar">
+            <h2>4. Tag Dasar HTML</h2>
+            <p>Berikut adalah beberapa tag dasar yang umum digunakan dalam HTML:</p>
+            
+            <h3>Heading</h3>
+            <pre><code>&lt;h1&gt;Heading Level 1&lt;/h1&gt;
+&lt;h2&gt;Heading Level 2&lt;/h2&gt;
+...
+&lt;h6&gt;Heading Level 6&lt;/h6&gt;</code></pre>
+            
+            <h3>Paragraf</h3>
+            <pre><code>&lt;p&gt;Ini adalah sebuah paragraf.&lt;/p&gt;</code></pre>
+            
+            <h3>Link</h3>
+            <pre><code>&lt;a href="https://example.com"&gt;Teks Link&lt;/a&gt;</code></pre>
+            
+            <h3>Gambar</h3>
+            <pre><code>&lt;img src="gambar.jpg" alt="Deskripsi gambar"&gt;</code></pre>
+            
+            <h3>List</h3>
+            <pre><code>&lt;ul&gt;
+    &lt;li&gt;Item list 1&lt;/li&gt;
+    &lt;li&gt;Item list 2&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+        </section>
+
+        <section id="semantik">
+            <h2>5. Elemen Semantik HTML5</h2>
+            <p>Elemen semantik memberikan makna pada konten, yang membantu mesin pencari dan teknologi bantu memahami struktur halaman.</p>
+            
+            <h3>&lt;header&gt;</h3>
+            <p>Mewakili bagian pengantar atau navigasi untuk halaman atau section.</p>
+            
+            <h3>&lt;nav&gt;</h3>
+            <p>Menandai bagian navigasi utama halaman.</p>
+            
+            <h3>&lt;main&gt;</h3>
+            <p>Menandai konten utama dari dokumen.</p>
+            
+            <h3>&lt;article&gt;</h3>
+            <p>Menandai konten yang independen dan dapat berdiri sendiri.</p>
+            
+            <h3>&lt;section&gt;</h3>
+            <p>Mengelompokkan konten yang terkait secara tematik.</p>
+            
+            <h3>&lt;aside&gt;</h3>
+            <p>Menandai konten yang terkait secara tidak langsung dengan konten utama.</p>
+            
+            <h3>&lt;footer&gt;</h3>
+            <p>Menandai bagian penutup untuk halaman atau section.</p>
+            
+            <h3>Contoh Struktur Semantik Lengkap</h3>
+            <pre><code>&lt;body&gt;
+    &lt;header&gt;
+        &lt;h1&gt;Judul Situs&lt;/h1&gt;
+        &lt;nav&gt;... navigasi ...&lt;/nav&gt;
+    &lt;/header&gt;
+    
+    &lt;main&gt;
+        &lt;article&gt;
+            &lt;h2&gt;Judul Artikel&lt;/h2&gt;
+            &lt;p&gt;Konten artikel...&lt;/p&gt;
+        &lt;/article&gt;
+        
+        &lt;aside&gt;
+            &lt;h3&gt;Sidebar&lt;/h3&gt;
+            &lt;p&gt;Konten sidebar...&lt;/p&gt;
+        &lt;/aside&gt;
+    &lt;/main&gt;
+    
+    &lt;footer&gt;
+        &lt;p&gt;Hak Cipta &copy; 2023&lt;/p&gt;
+    &lt;/footer&gt;
+&lt;/body&gt;</code></pre>
+        </section>
+    </main>
+
+    <aside>
+        <h3>Tips Penting</h3>
+        <ul>
+            <li>Selalu gunakan DOCTYPE yang benar</li>
+            <li>Gunakan elemen semantik untuk aksesibilitas yang lebih baik</li>
+            <li>Validasi kode HTML Anda secara berkala</li>
+            <li>Pastikan struktur heading berurutan (h1, h2, h3, dll)</li>
+        </ul>
+    </aside>
+
+    <footer>
+        <p>&copy; 2025 Panduan Struktur HTML5 by BlackCat. Semua hak dilindungi.</p>
+    </footer>
+</body>
+</html>

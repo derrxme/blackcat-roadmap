@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/content/css-content/style.css">
+    <title>Web Storage & Offline HTML - BlackCat</title>
+    <style>
+        .demo-container {
+            margin: 20px 0;
+            border: 1px solid var(--card-border);
+            border-radius: 8px;
+            padding: 16px;
+            background: rgba(255,255,255,0.02);
+        }
+        
+        .demo-controls {
+            display: flex;
+            gap: 10px;
+            margin: 10px 0;
+            flex-wrap: wrap;
+        }
+        
+        .demo-controls button {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        
+        .demo-controls button:hover {
+            background: #e44f2b;
+        }
+        
+        .demo-controls button.secondary {
+            background: var(--link);
+        }
+        
+        .demo-controls button.secondary:hover {
+            background: #4a8cff;
+        }
+        
+        .storage-data {
+            background: rgba(0,0,0,0.3);
+            border: 1px solid var(--card-border);
+            border-radius: 6px;
+            padding: 12px;
+            margin: 10px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+        
+        .form-group {
+            margin: 10px 0;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: var(--text);
+        }
+        
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid var(--card-border);
+            border-radius: 4px;
+            background: rgba(255,255,255,0.05);
+            color: var(--text);
+            font-family: inherit;
+        }
+        
+        .status-indicator {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+        
+        .status-online {
+            background: #7ee787;
+        }
+        
+        .status-offline {
+            background: #f78166;
+        }
+        
+        .table-container {
+            overflow-x: auto;
+            margin: 16px 0;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        th, td {
+            padding: 8px 12px;
+            text-align: left;
+            border-bottom: 1px solid var(--card-border);
+        }
+        
+        th {
+            background: rgba(255,255,255,0.05);
+            color: var(--text);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Web Storage & Offline HTML5 - BlackCat</h1>
+        <p>Panduan lengkap tentang localStorage, sessionStorage, IndexedDB, dan Service Worker</p>
+    </header>
+
+    <nav>
+        <h1>Black<span>Cat</span></h1>
+        <ul>
+            <li><a href="/index.html">Home</a></li>
+            <li><a href="/html/html5.html">Back</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <article id="pengenalan">
+            <h2>Pengenalan Web Storage & Offline</h2>
+            <p>HTML5 menyediakan berbagai teknologi untuk menyimpan data di client-side dan membuat aplikasi web yang dapat bekerja offline.</p>
+        </article>
+
+        <section id="local-storage">
+            <h2>1. localStorage</h2>
+            <p><code>localStorage</code> menyimpan data tanpa expiry date. Data tidak hilang ketika browser ditutup.</p>
+            
+            <h3>Methods localStorage</h3>
+            <pre><code>// Menyimpan data
+localStorage.setItem('key', 'value');
+localStorage.setItem('user', JSON.stringify({name: 'John', age: 30}));
+
+// Membaca data
+const value = localStorage.getItem('key');
+const user = JSON.parse(localStorage.getItem('user'));
+
+// Menghapus data
+localStorage.removeItem('key');
+
+// Menghapus semua data
+localStorage.clear();
+
+// Mendapatkan jumlah item
+const length = localStorage.length;
+
+// Mendapatkan key berdasarkan index
+const key = localStorage.key(0);</code></pre>
+
+            <div class="demo-container">
+                <h3>Demo localStorage</h3>
+                <div class="form-group">
+                    <label for="localStorageKey">Key:</label>
+                    <input type="text" id="localStorageKey" placeholder="nama_key">
+                </div>
+                <div class="form-group">
+                    <label for="localStorageValue">Value:</label>
+                    <input type="text" id="localStorageValue" placeholder="nilai">
+                </div>
+                <div class="demo-controls">
+                    <button onclick="saveToLocalStorage()">Simpan ke localStorage</button>
+                    <button onclick="readFromLocalStorage()">Baca dari localStorage</button>
+                    <button onclick="clearLocalStorage()" class="secondary">Clear localStorage</button>
+                </div>
+                <div class="storage-data" id="localStorageData">
+                    Data localStorage akan muncul di sini...
+                </div>
+            </div>
+        </section>
+
+        <section id="session-storage">
+            <h2>2. sessionStorage</h2>
+            <p><code>sessionStorage</code> menyimpan data untuk satu session. Data hilang ketika tab browser ditutup.</p>
+            
+            <h3>Methods sessionStorage</h3>
+            <pre><code>// Sama seperti localStorage
+sessionStorage.setItem('sessionKey', 'sessionValue');
+const sessionValue = sessionStorage.getItem('sessionKey');
+sessionStorage.removeItem('sessionKey');</code></pre>
+
+            <div class="demo-container">
+                <h3>Demo sessionStorage</h3>
+                <div class="form-group">
+                    <label for="sessionStorageKey">Key:</label>
+                    <input type="text" id="sessionStorageKey" placeholder="nama_key">
+                </div>
+                <div class="form-group">
+                    <label for="sessionStorageValue">Value:</label>
+                    <input type="text" id="sessionStorageValue" placeholder="nilai">
+                </div>
+                <div class="demo-controls">
+                    <button onclick="saveToSessionStorage()">Simpan ke sessionStorage</button>
+                    <button onclick="readFromSessionStorage()">Baca dari sessionStorage</button>
+                    <button onclick="clearSessionStorage()" class="secondary">Clear sessionStorage</button>
+                </div>
+                <div class="storage-data" id="sessionStorageData">
+                    Data sessionStorage akan muncul di sini...
+                </div>
+                <p style="color: var(--muted); font-size: 14px;">
+                    Coba tutup dan buka tab browser untuk melihat perbedaan dengan localStorage
+                </p>
+            </div>
+        </section>
+
+        <section id="indexeddb-dasar">
+            <h2>3. IndexedDB Dasar</h2>
+            <p>IndexedDB adalah database NoSQL di browser untuk menyimpan data dalam jumlah besar.</p>
+            
+            <h3>Membuka Database</h3>
+            <pre><code>const request = indexedDB.open('MyDatabase', 1);
+
+request.onerror = function(event) {
+    console.log('Database error: ' + event.target.errorCode);
+};
+
+request.onsuccess = function(event) {
+    const db = event.target.result;
+    console.log('Database opened successfully');
+};
+
+request.onupgradeneeded = function(event) {
+    const db = event.target.result;
+    
+    // Membuat object store
+    const objectStore = db.createObjectStore('users', { 
+        keyPath: 'id', 
+        autoIncrement: true 
+    });
+    
+    // Membuat index
+    objectStore.createIndex('name', 'name', { unique: false });
+};</code></pre>
+
+            <h3>CRUD Operations</h3>
+            <pre><code>// Menambah data
+const transaction = db.transaction(['users'], 'readwrite');
+const store = transaction.objectStore('users');
+store.add({ name: 'John', email: 'john@example.com' });
+
+// Membaca data
+const getRequest = store.get(1);
+getRequest.onsuccess = function() {
+    console.log(getRequest.result);
+};
+
+// Update data
+store.put({ id: 1, name: 'John Updated', email: 'john@example.com' });
+
+// Menghapus data
+store.delete(1);</code></pre>
+
+            <div class="demo-container">
+                <h3>Demo IndexedDB - User Management</h3>
+                <div class="form-group">
+                    <label for="userName">Nama User:</label>
+                    <input type="text" id="userName" placeholder="Nama lengkap">
+                </div>
+                <div class="form-group">
+                    <label for="userEmail">Email:</label>
+                    <input type="email" id="userEmail" placeholder="email@contoh.com">
+                </div>
+                <div class="demo-controls">
+                    <button onclick="addUser()">Tambah User</button>
+                    <button onclick="getAllUsers()">Tampilkan Semua User</button>
+                    <button onclick="clearUsers()" class="secondary">Hapus Semua User</button>
+                </div>
+                <div class="storage-data" id="indexedDBData">
+                    Data user akan muncul di sini...
+                </div>
+            </div>
+        </section>
+
+        <section id="service-worker-dasar">
+            <h2>4. Service Worker Dasar</h2>
+            <p>Service Worker adalah script yang berjalan di background dan memungkinkan fitur offline.</p>
+            
+            <h3>Registrasi Service Worker</h3>
+            <pre><code>if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('/sw.js')
+        .then(function(registration) {
+            console.log('Service Worker registered: ', registration);
+        })
+        .catch(function(error) {
+            console.log('Service Worker registration failed: ', error);
+        });
+}</code></pre>
+
+            <h3>Service Worker Basic (sw.js)</h3>
+            <pre><code>const CACHE_NAME = 'my-cache-v1';
+const urlsToCache = [
+    '/',
+    '/styles/main.css',
+    '/script/main.js'
+];
+
+// Install event
+self.addEventListener('install', function(event) {
+    event.waitUntil(
+        caches.open(CACHE_NAME)
+            .then(function(cache) {
+                return cache.addAll(urlsToCache);
+            })
+    );
+});
+
+// Fetch event
+self.addEventListener('fetch', function(event) {
+    event.respondWith(
+        caches.match(event.request)
+            .then(function(response) {
+                // Return cached version or fetch from network
+                return response || fetch(event.request);
+            })
+    );
+});</code></pre>
+
+            <div class="demo-container">
+                <h3>Demo Service Worker</h3>
+                <div class="demo-controls">
+                    <button onclick="registerServiceWorker()">Register Service Worker</button>
+                    <button onclick="unregisterServiceWorker()">Unregister Service Worker</button>
+                    <button onclick="checkServiceWorker()">Check Status</button>
+                </div>
+                <div class="storage-data" id="serviceWorkerStatus">
+                    Status Service Worker akan muncul di sini...
+                </div>
+                <p style="color: var(--muted); font-size: 14px;">
+                    Service Worker memerlukan HTTPS atau localhost untuk bekerja
+                </p>
+            </div>
+        </section>
+
+        <section id="offline-detection">
+            <h2>5. Deteksi Status Koneksi</h2>
+            
+            <h3>Online/Offline Events</h3>
+            <pre><code>// Deteksi status online/offline
+window.addEventListener('online', function() {
+    console.log('Anda online!');
+    updateOnlineStatus(true);
+});
+
+window.addEventListener('offline', function() {
+    console.log('Anda offline!');
+    updateOnlineStatus(false);
+});
+
+// Check status saat load
+function updateOnlineStatus(online) {
+    const statusElement = document.getElementById('status');
+    statusElement.textContent = online ? 'Online' : 'Offline';
+    statusElement.className = online ? 'status-online' : 'status-offline';
+}
+
+// Atau gunakan navigator.onLine
+if (navigator.onLine) {
+    console.log('Online');
+} else {
+    console.log('Offline');
+}</code></pre>
+
+            <div class="demo-container">
+                <h3>Demo Status Koneksi</h3>
+                <div id="connectionStatus">
+                    <span class="status-indicator status-online"></span>
+                    <span id="statusText">Online</span>
+                </div>
+                <p style="color: var(--muted); font-size: 14px;">
+                    Coba matikan koneksi internet untuk melihat perubahan status
+                </p>
+            </div>
+        </section>
+
+        <section id="aplikasi-offline">
+            <h2>6. Aplikasi Offline Sederhana</h2>
+            
+            <h3>Todo App dengan Offline Support</h3>
+            <div class="demo-container">
+                <h3>Offline Todo List</h3>
+                <div class="form-group">
+                    <label for="todoInput">Tambah Todo:</label>
+                    <input type="text" id="todoInput" placeholder="Apa yang perlu dilakukan?">
+                </div>
+                <div class="demo-controls">
+                    <button onclick="addTodo()">Tambah Todo</button>
+                    <button onclick="clearCompleted()" class="secondary">Hapus yang Selesai</button>
+                    <button onclick="syncTodos()">Sync ke Server (Simulasi)</button>
+                </div>
+                
+                <div class="table-container">
+                    <table id="todoTable">
+                        <thead>
+                            <tr>
+                                <th>Todo</th>
+                                <th>Status</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="todoList">
+                            <!-- Todo items akan muncul di sini -->
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="storage-data" id="syncStatus">
+                    Status sync: Menunggu...
+                </div>
+            </div>
+
+            <h3>Cache Management</h3>
+            <pre><code>// Menambah ke cache
+caches.open('my-cache-v1')
+    .then(cache => cache.add('/api/data'));
+
+// Menghapus cache lama
+caches.keys().then(cacheNames => {
+    return Promise.all(
+        cacheNames.map(cacheName => {
+            if (cacheName !== 'my-cache-v2') {
+                return caches.delete(cacheName);
+            }
+        })
+    );
+});</code></pre>
+        </section>
+
+        <section id="best-practices">
+            <h2>7. Best Practices</h2>
+            
+            <h3>Storage Limits</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Storage Type</th>
+                        <th>Limit (Per Origin)</th>
+                        <th>Persistence</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>localStorage</td>
+                        <td>5-10MB</td>
+                        <td>Persistent</td>
+                    </tr>
+                    <tr>
+                        <td>sessionStorage</td>
+                        <td>5-10MB</td>
+                        <td>Session-only</td>
+                    </tr>
+                    <tr>
+                        <td>IndexedDB</td>
+                        <td>50% of disk space</td>
+                        <td>Persistent</td>
+                    </tr>
+                    <tr>
+                        <td>Cache Storage</td>
+                        <td>Varies by browser</td>
+                        <td>Persistent</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Error Handling</h3>
+            <pre><code>// localStorage error handling
+try {
+    localStorage.setItem('key', 'value');
+} catch (e) {
+    if (e.name === 'QuotaExceededError') {
+        console.log('Storage penuh!');
+        // Handle storage full
+    }
+}
+
+// IndexedDB error handling
+request.onerror = function(event) {
+    console.error('IndexedDB error:', event.target.error);
+};
+
+// Service Worker error handling
+navigator.serviceWorker.ready.then(function(registration) {
+    // Service Worker siap
+}).catch(function(error) {
+    console.error('Service Worker error:', error);
+});</code></pre>
+
+            <h3>Data Synchronization</h3>
+            <pre><code>// Sync ketika online
+window.addEventListener('online', function() {
+    if (typeof syncPendingData === 'function') {
+        syncPendingData();
+    }
+});
+
+// Background sync (jika didukung)
+if ('sync' in registration) {
+    registration.sync.register('my-sync-tag');
+}</code></pre>
+        </section>
+    </main>
+
+    <aside>
+        <h3>Tips Penting</h3>
+        <ul>
+            <li>Gunakan try-catch untuk operasi storage</li>
+            <li>Serialisasi object dengan JSON sebelum menyimpan</li>
+            <li>Bersihkan cache secara berkala</li>
+            <li>Implementasi fallback untuk browser lama</li>
+            <li>Test aplikasi dalam kondisi offline</li>
+            <li>Gunakan compression untuk data besar</li>
+            <li>Perhatikan quota storage</li>
+            <li>Implementasi data synchronization</li>
+        </ul>
+    </aside>
+
+    <footer>
+        <p>&copy; 2025 Panduan Web Storage & Offline HTML5 by BlackCat. Semua hak dilindungi.</p>
+    </footer>
+
+    <script>
+        // localStorage Demo
+        function saveToLocalStorage() {
+            const key = document.getElementById('localStorageKey').value;
+            const value = document.getElementById('localStorageValue').value;
+            
+            if (key && value) {
+                localStorage.setItem(key, value);
+                alert(`Data "${key}" disimpan ke localStorage`);
+                readFromLocalStorage();
+            } else {
+                alert('Harap isi key dan value');
+            }
+        }
+
+        function readFromLocalStorage() {
+            const dataDiv = document.getElementById('localStorageData');
+            let html = '<strong>Data localStorage:</strong><br>';
+            
+            for (let i = 0; i < localStorage.length; i++) {
+                const key = localStorage.key(i);
+                const value = localStorage.getItem(key);
+                html += `${key}: ${value}<br>`;
+            }
+            
+            dataDiv.innerHTML = html || 'Tidak ada data di localStorage';
+        }
+
+        function clearLocalStorage() {
+            localStorage.clear();
+            readFromLocalStorage();
+            alert('localStorage dibersihkan');
+        }
+
+        // sessionStorage Demo
+        function saveToSessionStorage() {
+            const key = document.getElementById('sessionStorageKey').value;
+            const value = document.getElementById('sessionStorageValue').value;
+            
+            if (key && value) {
+                sessionStorage.setItem(key, value);
+                alert(`Data "${key}" disimpan ke sessionStorage`);
+                readFromSessionStorage();
+            } else {
+                alert('Harap isi key dan value');
+            }
+        }
+
+        function readFromSessionStorage() {
+            const dataDiv = document.getElementById('sessionStorageData');
+            let html = '<strong>Data sessionStorage:</strong><br>';
+            
+            for (let i = 0; i < sessionStorage.length; i++) {
+                const key = sessionStorage.key(i);
+                const value = sessionStorage.getItem(key);
+                html += `${key}: ${value}<br>`;
+            }
+            
+            dataDiv.innerHTML = html || 'Tidak ada data di sessionStorage';
+        }
+
+        function clearSessionStorage() {
+            sessionStorage.clear();
+            readFromSessionStorage();
+            alert('sessionStorage dibersihkan');
+        }
+
+        // IndexedDB Demo
+        let db;
+        const DB_NAME = 'TodoDB';
+        const DB_VERSION = 1;
+        const STORE_NAME = 'users';
+
+        function initDB() {
+            const request = indexedDB.open(DB_NAME, DB_VERSION);
+
+            request.onerror = function(event) {
+                console.error('Database error: ' + event.target.errorCode);
+            };
+
+            request.onsuccess = function(event) {
+                db = event.target.result;
+                console.log('Database opened successfully');
+            };
+
+            request.onupgradeneeded = function(event) {
+                const db = event.target.result;
+                
+                if (!db.objectStoreNames.contains(STORE_NAME)) {
+                    const objectStore = db.createObjectStore(STORE_NAME, { 
+                        keyPath: 'id', 
+                        autoIncrement: true 
+                    });
+                    objectStore.createIndex('name', 'name', { unique: false });
+                    objectStore.createIndex('email', 'email', { unique: false });
+                }
+            };
+        }
+
+        function addUser() {
+            const name = document.getElementById('userName').value;
+            const email = document.getElementById('userEmail').value;
+            
+            if (!name || !email) {
+                alert('Harap isi nama dan email');
+                return;
+            }
+
+            if (!db) {
+                alert('Database belum siap');
+                return;
+            }
+
+            const transaction = db.transaction([STORE_NAME], 'readwrite');
+            const store = transaction.objectStore(STORE_NAME);
+            
+            const user = { name, email, createdAt: new Date().toISOString() };
+            const request = store.add(user);
+
+            request.onsuccess = function() {
+                document.getElementById('userName').value = '';
+                document.getElementById('userEmail').value = '';
+                alert('User berhasil ditambahkan');
+                getAllUsers();
+            };
+
+            request.onerror = function(event) {
+                console.error('Error adding user:', event.target.error);
+                alert('Error menambahkan user');
+            };
+        }
+
+        function getAllUsers() {
+            if (!db) {
+                alert('Database belum siap');
+                return;
+            }
+
+            const transaction = db.transaction([STORE_NAME], 'readonly');
+            const store = transaction.objectStore(STORE_NAME);
+            const request = store.getAll();
+
+            request.onsuccess = function() {
+                const users = request.result;
+                const dataDiv = document.getElementById('indexedDBData');
+                
+                if (users.length === 0) {
+                    dataDiv.innerHTML = 'Tidak ada user di database';
+                    return;
+                }
+
+                let html = '<strong>Data Users:</strong><br>';
+                users.forEach(user => {
+                    html += `ID: ${user.id} | Nama: ${user.name} | Email: ${user.email}<br>`;
+                });
+                
+                dataDiv.innerHTML = html;
+            };
+        }
+
+        function clearUsers() {
+            if (!db) {
+                alert('Database belum siap');
+                return;
+            }
+
+            const transaction = db.transaction([STORE_NAME], 'readwrite');
+            const store = transaction.objectStore(STORE_NAME);
+            const request = store.clear();
+
+            request.onsuccess = function() {
+                alert('Semua user dihapus');
+                getAllUsers();
+            };
+        }
+
+        // Service Worker Demo
+        function registerServiceWorker() {
+            if ('serviceWorker' in navigator) {
+                navigator.serviceWorker.register('/sw-demo.js')
+                    .then(function(registration) {
+                        document.getElementById('serviceWorkerStatus').innerHTML = 
+                            'Service Worker registered successfully!<br>' +
+                            'Scope: ' + registration.scope;
+                    })
+                    .catch(function(error) {
+                        document.getElementById('serviceWorkerStatus').innerHTML = 
+                            'Service Worker registration failed: ' + error;
+                    });
+            } else {
+                document.getElementById('serviceWorkerStatus').innerHTML = 
+                    'Service Worker tidak didukung di browser ini';
+            }
+        }
+
+        function unregisterServiceWorker() {
+            if ('serviceWorker' in navigator) {
+                navigator.serviceWorker.getRegistrations().then(function(registrations) {
+                    for (let registration of registrations) {
+                        registration.unregister();
+                    }
+                    document.getElementById('serviceWorkerStatus').innerHTML = 
+                        'Service Worker unregistered';
+                });
+            }
+        }
+
+        function checkServiceWorker() {
+            if ('serviceWorker' in navigator) {
+                navigator.serviceWorker.ready.then(function(registration) {
+                    document.getElementById('serviceWorkerStatus').innerHTML = 
+                        'Service Worker aktif dan siap';
+                }).catch(function() {
+                    document.getElementById('serviceWorkerStatus').innerHTML = 
+                        'Tidak ada Service Worker yang aktif';
+                });
+            }
+        }
+
+        // Offline Detection
+        function updateOnlineStatus() {
+            const statusElement = document.getElementById('connectionStatus');
+            const statusText = document.getElementById('statusText');
+            const indicator = statusElement.querySelector('.status-indicator');
+            
+            if (navigator.onLine) {
+                statusText.textContent = 'Online';
+                indicator.className = 'status-indicator status-online';
+            } else {
+                statusText.textContent = 'Offline';
+                indicator.className = 'status-indicator status-offline';
+            }
+        }
+
+        window.addEventListener('online', updateOnlineStatus);
+        window.addEventListener('offline', updateOnlineStatus);
+
+        // Todo App
+        let todos = JSON.parse(localStorage.getItem('todos')) || [];
+
+        function renderTodos() {
+            const todoList = document.getElementById('todoList');
+            todoList.innerHTML = '';
+
+            todos.forEach((todo, index) => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td style="text-decoration: ${todo.completed ? 'line-through' : 'none'}">
+                        ${todo.text}
+                    </td>
+                    <td>${todo.completed ? 'Selesai' : 'Belum'}</td>
+                    <td>
+                        <button onclick="toggleTodo(${index})" style="background: var(--link); margin-right: 5px;">
+                            ${todo.completed ? 'Batal' : 'Selesai'}
+                        </button>
+                        <button onclick="deleteTodo(${index})" style="background: var(--accent);">
+                            Hapus
+                        </button>
+                    </td>
+                `;
+                todoList.appendChild(row);
+            });
+
+            // Simpan ke localStorage
+            localStorage.setItem('todos', JSON.stringify(todos));
+        }
+
+        function addTodo() {
+            const input = document.getElementById('todoInput');
+            const text = input.value.trim();
+
+            if (text) {
+                todos.push({
+                    text: text,
+                    completed: false,
+                    createdAt: new Date().toISOString()
+                });
+                input.value = '';
+                renderTodos();
+                updateSyncStatus('Todo ditambahkan (disimpan lokal)');
+            }
+        }
+
+        function toggleTodo(index) {
+            todos[index].completed = !todos[index].completed;
+            renderTodos();
+        }
+
+        function deleteTodo(index) {
+            todos.splice(index, 1);
+            renderTodos();
+        }
+
+        function clearCompleted() {
+            todos = todos.filter(todo => !todo.completed);
+            renderTodos();
+        }
+
+        function syncTodos() {
+            updateSyncStatus('Menyinkronkan dengan server...');
+            
+            // Simulasi sync dengan timeout
+            setTimeout(() => {
+                const pendingTodos = todos.filter(todo => !todo.synced);
+                if (pendingTodos.length > 0) {
+                    updateSyncStatus(`Berhasil sync ${pendingTodos.length} todo ke server`);
+                    // Tandai sebagai sudah sync
+                    todos.forEach(todo => todo.synced = true);
+                    localStorage.setItem('todos', JSON.stringify(todos));
+                } else {
+                    updateSyncStatus('Tidak ada data baru untuk disinkronkan');
+                }
+            }, 2000);
+        }
+
+        function updateSyncStatus(message) {
+            document.getElementById('syncStatus').textContent = `Status sync: ${message}`;
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            initDB();
+            updateOnlineStatus();
+            renderTodos();
+            readFromLocalStorage();
+            readFromSessionStorage();
+        });
+    </script>
+</body>
+</html>

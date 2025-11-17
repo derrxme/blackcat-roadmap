@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/content/css-content/style.css">
+    <title>Form & Input HTML - BlackCat</title>
+</head>
+<body>
+    <header>
+        <h1>Form & Input HTML5 - BlackCat</h1>
+        <p>Panduan lengkap tentang elemen form, tipe input modern, dan atribut validasi HTML5</p>
+    </header>
+
+    <nav>
+        <h1>Black<span>Cat</span></h1>
+        <ul>
+            <li><a href="/index.html">Home</a></li>
+            <li><a href="/html/html5.html">Back</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <article id="pengenalan">
+            <h2>Pengenalan Form & Input</h2>
+            <p>Form HTML digunakan untuk mengumpulkan input dari pengguna. HTML5 memperkenalkan tipe input baru dan atribut validasi yang membuat form lebih powerful dan user-friendly.</p>
+        </article>
+
+        <section id="elemen-form-dasar">
+            <h2>1. Elemen Form Dasar</h2>
+            <p>Elemen <code>&lt;form&gt;</code> adalah container untuk semua elemen input.</p>
+            
+            <h3>Struktur Form Dasar</h3>
+            <pre><code>&lt;form action="/submit" method="POST"&gt;
+    &lt;!-- Elemen input di sini --&gt;
+    &lt;button type="submit"&gt;Kirim&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+            
+            <h3>Atribut Form Penting</h3>
+            <pre><code>&lt;form action="/process.php" method="POST" enctype="multipart/form-data" novalidate&gt;
+    &lt;!-- action: URL untuk mengirim data --&gt;
+    &lt;!-- method: GET atau POST --&gt;
+    &lt;!-- enctype: encoding type untuk file upload --&gt;
+    &lt;!-- novalidate: nonaktifkan validasi browser --&gt;
+&lt;/form&gt;</code></pre>
+        </section>
+
+        <section id="tipe-input-dasar">
+            <h2>2. Tipe Input Dasar</h2>
+            
+            <h3>Input Text</h3>
+            <pre><code>&lt;label for="nama"&gt;Nama Lengkap:&lt;/label&gt;
+&lt;input type="text" id="nama" name="nama" placeholder="Masukkan nama lengkap"&gt;</code></pre>
+            
+            <h3>Input Password</h3>
+            <pre><code>&lt;label for="password"&gt;Password:&lt;/label&gt;
+&lt;input type="password" id="password" name="password"&gt;</code></pre>
+            
+            <h3>Textarea</h3>
+            <pre><code>&lt;label for="pesan"&gt;Pesan:&lt;/label&gt;
+&lt;textarea id="pesan" name="pesan" rows="4" cols="50"&gt;Default text...&lt;/textarea&gt;</code></pre>
+            
+            <h3>Select Dropdown</h3>
+            <pre><code>&lt;label for="negara"&gt;Negara:&lt;/label&gt;
+&lt;select id="negara" name="negara"&gt;
+    &lt;option value=""&gt;Pilih negara...&lt;/option&gt;
+    &lt;option value="id"&gt;Indonesia&lt;/option&gt;
+    &lt;option value="my"&gt;Malaysia&lt;/option&gt;
+    &lt;option value="sg"&gt;Singapore&lt;/option&gt;
+&lt;/select&gt;</code></pre>
+            
+            <h3>Radio Buttons</h3>
+            <pre><code>&lt;fieldset&gt;
+    &lt;legend&gt;Jenis Kelamin:&lt;/legend&gt;
+    &lt;input type="radio" id="pria" name="gender" value="pria"&gt;
+    &lt;label for="pria"&gt;Pria&lt;/label&gt;
+    
+    &lt;input type="radio" id="wanita" name="gender" value="wanita"&gt;
+    &lt;label for="wanita"&gt;Wanita&lt;/label&gt;
+&lt;/fieldset&gt;</code></pre>
+            
+            <h3>Checkboxes</h3>
+            <pre><code>&lt;fieldset&gt;
+    &lt;legend&gt;Hobi:&lt;/legend&gt;
+    &lt;input type="checkbox" id="membaca" name="hobi" value="membaca"&gt;
+    &lt;label for="membaca"&gt;Membaca&lt;/label&gt;
+    
+    &lt;input type="checkbox" id="olahraga" name="hobi" value="olahraga"&gt;
+    &lt;label for="olahraga"&gt;Olahraga&lt;/label&gt;
+&lt;/fieldset&gt;</code></pre>
+        </section>
+
+        <section id="tipe-input-modern">
+            <h2>3. Tipe Input Modern HTML5</h2>
+            
+            <h3>Email</h3>
+            <pre><code>&lt;label for="email"&gt;Email:&lt;/label&gt;
+&lt;input type="email" id="email" name="email" required&gt;</code></pre>
+            
+            <h3>URL</h3>
+            <pre><code>&lt;label for="website"&gt;Website:&lt;/label&gt;
+&lt;input type="url" id="website" name="website"&gt;</code></pre>
+            
+            <h3>Tel</h3>
+            <pre><code>&lt;label for="telepon"&gt;Nomor Telepon:&lt;/label&gt;
+&lt;input type="tel" id="telepon" name="telepon" pattern="[0-9]{10,13}"&gt;</code></pre>
+            
+            <h3>Number</h3>
+            <pre><code>&lt;label for="usia"&gt;Usia:&lt;/label&gt;
+&lt;input type="number" id="usia" name="usia" min="1" max="120" step="1"&gt;</code></pre>
+            
+            <h3>Range</h3>
+            <pre><code>&lt;label for="volume"&gt;Volume:&lt;/label&gt;
+&lt;input type="range" id="volume" name="volume" min="0" max="100" value="50"&gt;</code></pre>
+            
+            <h3>Date</h3>
+            <pre><code>&lt;label for="tanggal_lahir"&gt;Tanggal Lahir:&lt;/label&gt;
+&lt;input type="date" id="tanggal_lahir" name="tanggal_lahir"&gt;</code></pre>
+            
+            <h3>Time</h3>
+            <pre><code>&lt;label for="waktu"&gt;Waktu Meeting:&lt;/label&gt;
+&lt;input type="time" id="waktu" name="waktu"&gt;</code></pre>
+            
+            <h3>Datetime-local</h3>
+            <pre><code>&lt;label for="jadwal"&gt;Jadwal:&lt;/label&gt;
+&lt;input type="datetime-local" id="jadwal" name="jadwal"&gt;</code></pre>
+            
+            <h3>Month</h3>
+            <pre><code>&lt;label for="bulan"&gt;Bulan:&lt;/label&gt;
+&lt;input type="month" id="bulan" name="bulan"&gt;</code></pre>
+            
+            <h3>Week</h3>
+            <pre><code>&lt;label for="minggu"&gt;Minggu:&lt;/label&gt;
+&lt;input type="week" id="minggu" name="minggu"&gt;</code></pre>
+            
+            <h3>Color</h3>
+            <pre><code>&lt;label for="warna"&gt;Warna Favorit:&lt;/label&gt;
+&lt;input type="color" id="warna" name="warna" value="#ff0000"&gt;</code></pre>
+            
+            <h3>Search</h3>
+            <pre><code>&lt;label for="pencarian"&gt;Pencarian:&lt;/label&gt;
+&lt;input type="search" id="pencarian" name="pencarian"&gt;</code></pre>
+        </section>
+
+        <section id="atribut-validasi">
+            <h2>4. Atribut Validasi HTML5</h2>
+            
+            <h3>Required</h3>
+            <pre><code>&lt;input type="text" name="nama" required&gt;
+&lt;select name="kategori" required&gt;
+    &lt;option value=""&gt;Pilih...&lt;/option&gt;
+    &lt;!-- options --&gt;
+&lt;/select&gt;</code></pre>
+            
+            <h3>Pattern (Regex)</h3>
+            <pre><code>&lt;input type="text" name="kode_pos" pattern="[0-9]{5}" title="5 digit angka"&gt;
+&lt;input type="text" name="username" pattern="[a-zA-Z0-9]{4,10}"&gt;</code></pre>
+            
+            <h3>Min, Max, dan Step</h3>
+            <pre><code>&lt;input type="number" name="kuantitas" min="1" max="10" step="1"&gt;
+&lt;input type="range" name="skor" min="0" max="100" step="5"&gt;
+&lt;input type="date" name="event_date" min="2024-01-01"&gt;</code></pre>
+            
+            <h3>Minlength dan Maxlength</h3>
+            <pre><code>&lt;input type="text" name="username" minlength="3" maxlength="20"&gt;
+&lt;textarea name="deskripsi" minlength="10" maxlength="500"&gt;&lt;/textarea&gt;</code></pre>
+            
+            <h3>Multiple</h3>
+            <pre><code>&lt;input type="file" name="gambar" multiple&gt;
+&lt;input type="email" name="emails" multiple&gt;
+&lt;select name="kategori" multiple&gt;
+    &lt;!-- options --&gt;
+&lt;/select&gt;</code></pre>
+        </section>
+
+        <section id="atribut-lainnya">
+            <h2>5. Atribut Lainnya</h2>
+            
+            <h3>Placeholder</h3>
+            <pre><code>&lt;input type="text" name="nama" placeholder="Masukkan nama lengkap"&gt;
+&lt;input type="email" name="email" placeholder="email@contoh.com"&gt;</code></pre>
+            
+            <h3>Autocomplete</h3>
+            <pre><code>&lt;input type="text" name="nama" autocomplete="name"&gt;
+&lt;input type="email" name="email" autocomplete="email"&gt;
+&lt;input type="tel" name="telepon" autocomplete="tel"&gt;
+&lt;input type="password" name="password" autocomplete="current-password"&gt;</code></pre>
+            
+            <h3>Readonly dan Disabled</h3>
+            <pre><code>&lt;input type="text" name="id_pengguna" value="USER123" readonly&gt;
+&lt;input type="text" name="field_tidak_aktif" disabled&gt;
+&lt;button type="submit" disabled&gt;Kirim&lt;/button&gt;</code></pre>
+            
+            <h3>Autofocus</h3>
+            <pre><code>&lt;input type="text" name="pencarian" autofocus&gt;</code></pre>
+            
+            <h3>Spellcheck</h3>
+            <pre><code>&lt;textarea name="pesan" spellcheck="true"&gt;&lt;/textarea&gt;
+&lt;input type="text" name="judul" spellcheck="false"&gt;</code></pre>
+        </section>
+
+        <section id="contoh-form-lengkap">
+            <h2>6. Contoh Form Lengkap</h2>
+            
+            <h3>Form Pendaftaran User</h3>
+            <pre><code>&lt;form action="/register" method="POST" novalidate&gt;
+    &lt;fieldset&gt;
+        &lt;legend&gt;Informasi Pribadi&lt;/legend&gt;
+        
+        &lt;label for="nama_depan"&gt;Nama Depan:&lt;/label&gt;
+        &lt;input type="text" id="nama_depan" name="nama_depan" required minlength="2"&gt;
+        
+        &lt;label for="nama_belakang"&gt;Nama Belakang:&lt;/label&gt;
+        &lt;input type="text" id="nama_belakang" name="nama_belakang" required minlength="2"&gt;
+        
+        &lt;label for="email"&gt;Email:&lt;/label&gt;
+        &lt;input type="email" id="email" name="email" required autocomplete="email"&gt;
+        
+        &lt;label for="telepon"&gt;Telepon:&lt;/label&gt;
+        &lt;input type="tel" id="telepon" name="telepon" pattern="[0-9]{10,13}"&gt;
+        
+        &lt;label for="tanggal_lahir"&gt;Tanggal Lahir:&lt;/label&gt;
+        &lt;input type="date" id="tanggal_lahir" name="tanggal_lahir" max="2024-12-31"&gt;
+    &lt;/fieldset&gt;
+    
+    &lt;fieldset&gt;
+        &lt;legend&gt;Informasi Akun&lt;/legend&gt;
+        
+        &lt;label for="username"&gt;Username:&lt;/label&gt;
+        &lt;input type="text" id="username" name="username" required pattern="[a-zA-Z0-9_]{4,20}"&gt;
+        
+        &lt;label for="password"&gt;Password:&lt;/label&gt;
+        &lt;input type="password" id="password" name="password" required minlength="8"&gt;
+        
+        &lt;label for="konfirmasi_password"&gt;Konfirmasi Password:&lt;/label&gt;
+        &lt;input type="password" id="konfirmasi_password" name="konfirmasi_password" required&gt;
+    &lt;/fieldset&gt;
+    
+    &lt;fieldset&gt;
+        &lt;legend&gt;Preferensi&lt;/legend&gt;
+        
+        &lt;label for="notifikasi"&gt;Notifikasi Email:&lt;/label&gt;
+        &lt;input type="checkbox" id="notifikasi" name="notifikasi" checked&gt;
+        
+        &lt;label for="bahasa"&gt;Bahasa:&lt;/label&gt;
+        &lt;select id="bahasa" name="bahasa"&gt;
+            &lt;option value="id"&gt;Indonesia&lt;/option&gt;
+            &lt;option value="en"&gt;English&lt;/option&gt;
+        &lt;/select&gt;
+        
+        &lt;label for="warna_theme"&gt;Warna Theme:&lt;/label&gt;
+        &lt;input type="color" id="warna_theme" name="warna_theme" value="#4a90e2"&gt;
+    &lt;/fieldset&gt;
+    
+    &lt;button type="submit"&gt;Daftar&lt;/button&gt;
+    &lt;button type="reset"&gt;Reset&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+            
+            <h3>Form Pencarian Lanjutan</h3>
+            <pre><code>&lt;form action="/search" method="GET"&gt;
+    &lt;label for="query"&gt;Kata Kunci:&lt;/label&gt;
+    &lt;input type="search" id="query" name="q" placeholder="Cari..." autofocus&gt;
+    
+    &lt;label for="kategori"&gt;Kategori:&lt;/label&gt;
+    &lt;select id="kategori" name="category"&gt;
+        &lt;option value=""&gt;Semua Kategori&lt;/option&gt;
+        &lt;option value="teknologi"&gt;Teknologi&lt;/option&gt;
+        &lt;option value="bisnis"&gt;Bisnis&lt;/option&gt;
+    &lt;/select&gt;
+    
+    &lt;label for="harga_min"&gt;Harga Minimal:&lt;/label&gt;
+    &lt;input type="number" id="harga_min" name="price_min" min="0" step="1000"&gt;
+    
+    &lt;label for="harga_max"&gt;Harga Maksimal:&lt;/label&gt;
+    &lt;input type="number" id="harga_max" name="price_max" min="0" step="1000"&gt;
+    
+    &lt;label for="tanggal_mulai"&gt;Tanggal Mulai:&lt;/label&gt;
+    &lt;input type="date" id="tanggal_mulai" name="start_date"&gt;
+    
+    &lt;label for="tanggal_akhir"&gt;Tanggal Akhir:&lt;/label&gt;
+    &lt;input type="date" id="tanggal_akhir" name="end_date"&gt;
+    
+    &lt;button type="submit"&gt;Cari&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+        </section>
+    </main>
+
+    <aside>
+        <h3>Tips Penting</h3>
+        <ul>
+            <li>Selalu gunakan <code>&lt;label&gt;</code> untuk aksesibilitas</li>
+            <li>Grupkan field terkait dengan <code>&lt;fieldset&gt;</code></li>
+            <li>Gunakan tipe input yang tepat untuk data yang diminta</li>
+            <li>Implementasi validasi di server meski sudah divalidasi di client</li>
+            <li>Test form di berbagai browser dan perangkat</li>
+            <li>Gunakan autocomplete yang sesuai untuk pengalaman pengguna yang baik</li>
+        </ul>
+    </aside>
+
+    <footer>
+        <p>&copy; 2025 Panduan Form & Input HTML5 by BlackCat. Semua hak dilindungi.</p>
+    </footer>
+</body>
+</html>

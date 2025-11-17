@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/css.css">
+    <title>Roadmap CSS - BlackCat</title>
+</head>
+<body>
+    <nav>
+        <h1>Black<span>Cat</span></h1>
+
+        <ul>
+            <li><a href="/index.html"><i data-feather="home"></i>Beranda</a></li>
+            <li><a href="/html/info.html"><i data-feather="info"></i>Info</a></li>
+            <li><a href="/html/autors.html"><i data-feather="user"></i>Penulis</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section id="roadmap">
+            <h2>Roadmap Belajar CSS</h2>
+            <p>Pelajari CSS dari dasar hingga teknik styling tingkat lanjut.</p>
+
+            <!-- Level 1: Dasar -->
+            <div class="roadmap-level">
+                <h3>Level 1: Dasar</h3>
+                <ul class="card-container">
+                    <li class="card-css">
+                        <i data-feather="square"></i>
+                        <h3>Selector & Sintaks</h3>
+                        <p>Memahami selector (element, class, id, attribute), cara menulis aturan CSS, prioritas (specificity) dan inheritance dasar agar gaya diterapkan sesuai harapan.</p>
+                    </li>
+                    <li class="card-css">
+                        <i data-feather="box"></i>
+                        <h3>Box Model & Ukuran</h3>
+                        <p>Konsep content, padding, border, margin; box-sizing; unit ukuran (px, em, rem, %, vw/vh) dan bagaimana memilih unit yang tepat untuk tata letak responsif.</p>
+                    </li>
+                    <li class="card-css">
+                        <i data-feather="type"></i>
+                        <h3>Tipografi & Warna</h3>
+                        <p>Properti font, line-height, letter-spacing, warna, dan penggunaan background serta gradien untuk meningkatkan keterbacaan dan estetika.</p>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Level 2: Layout & Positioning -->
+            <div class="roadmap-level">
+                <h3>Level 2: Layout & Positioning</h3>
+                <ul class="card-container">
+                    <li class="card-css">
+                        <i data-feather="share-2"></i>
+                        <h3>Display & Flow</h3>
+                        <p>Perbedaan block/inline/inline-block, dan bagaimana aliran dokumen bekerja. Memahami kapan mengganti display untuk kebutuhan layout.</p>
+                    </li>
+                    <li class="card-css">
+                        <i data-feather="move"></i>
+                        <h3>Positioning</h3>
+                        <p>Position static/relative/absolute/fixed/sticky — kapan digunakan dan efeknya pada dokumen serta stacking context (z-index).</p>
+                    </li>
+                    <li class="card-css">
+                        <i data-feather="layout"></i>
+                        <h3>Flexbox & Grid</h3>
+                        <p>Flexbox untuk layout satu dimensi (align, justify, order) dan Grid untuk layout dua dimensi (template, area). Contoh pola umum seperti header/content/sidebar/footer.</p>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Level 3: Advanced Styling -->
+            <div class="roadmap-level">
+                <h3>Level 3: Lanjutan</h3>
+                <ul class="card-container">
+                    <li class="card-css">
+                        <i data-feather="zap"></i>
+                        <h3>Pseudo‑class & Pseudo‑element</h3>
+                        <p>:hover, :focus, :active, ::before, ::after untuk menambah interaksi dan konten dekoratif tanpa menambah markup.</p>
+                    </li>
+                    <li class="card-css">
+                        <i data-feather="activity"></i>
+                        <h3>Transisi & Animasi</h3>
+                        <p>Transition untuk animasi sederhana; @keyframes untuk animasi kompleks; tips performa dan penggunaan transform/opacity untuk animasi yang halus.</p>
+                    </li>
+                    <li class="card-css">
+                        <i data-feather="settings"></i>
+                        <h3>Variabel CSS & Theming</h3>
+                        <p>Custom properties (--var), penggunaan theming, dan cara menggabungkan variabel dengan media queries untuk desain adaptif.</p>
+                    </li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <!-- footer -->
+    <footer class="site-footer">
+        <div class="footer-left">
+            <p>© 2025 BlackCat. Semua hak dilindungi.</p>
+        </div>
+    </footer>
+
+    <!-- Feather Icons CDN dan inisialisasi -->
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script>
+        feather.replace();
+    </script>
+</body>
+</html>

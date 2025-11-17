@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/content/css-content/style.css">
+    <title>Semantik & Aksesibilitas HTML - BlackCat</title>
+</head>
+<body>
+    <header>
+        <h1>Semantik & Aksesibilitas HTML5 - BlackCat</h1>
+        <p>Panduan lengkap tentang elemen semantik dan dasar ARIA untuk web yang lebih accessible</p>
+    </header>
+
+    <nav>
+        <h1>Black<span>Cat</span></h1>
+        <ul>
+            <li><a href="/index.html">Home</a></li>
+            <li><a href="/html/html5.html">Back</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <article id="pengenalan">
+            <h2>Pengenalan Semantik & Aksesibilitas</h2>
+            <p>HTML semantik menggunakan elemen yang bermakna untuk struktur dokumen, sementara aksesibilitas memastikan website dapat digunakan oleh semua orang, termasuk penyandang disabilitas.</p>
+        </article>
+
+        <section id="elemen-semantik">
+            <h2>1. Elemen Semantik HTML5</h2>
+            
+            <h3>&lt;header&gt; - Bagian Kepala</h3>
+            <pre><code>&lt;header&gt;
+    &lt;h1&gt;Nama Website&lt;/h1&gt;
+    &lt;p&gt;Tagline atau deskripsi singkat&lt;/p&gt;
+&lt;/header&gt;
+
+&lt;article&gt;
+    &lt;header&gt;
+        &lt;h2&gt;Judul Artikel&lt;/h2&gt;
+        &lt;p&gt;Oleh: Penulis&lt;/p&gt;
+    &lt;/header&gt;
+    &lt;!-- Konten artikel --&gt;
+&lt;/article&gt;</code></pre>
+            
+            <h3>&lt;nav&gt; - Navigasi</h3>
+            <pre><code>&lt;nav aria-label="Navigasi utama"&gt;
+    &lt;ul&gt;
+        &lt;li&gt;&lt;a href="/"&gt;Home&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="/about"&gt;Tentang&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="/contact"&gt;Kontak&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+&lt;/nav&gt;
+
+&lt;nav aria-label="Breadcrumb"&gt;
+    &lt;ol&gt;
+        &lt;li&gt;&lt;a href="/"&gt;Home&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="/blog"&gt;Blog&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;span aria-current="page"&gt;Judul Post&lt;/span&gt;&lt;/li&gt;
+    &lt;/ol&gt;
+&lt;/nav&gt;</code></pre>
+            
+            <h3>&lt;main&gt; - Konten Utama</h3>
+            <pre><code>&lt;main id="main-content"&gt;
+    &lt;h1&gt;Judul Halaman&lt;/h1&gt;
+    &lt;!-- Semua konten utama di sini --&gt;
+&lt;/main&gt;</code></pre>
+            
+            <h3>&lt;article&gt; - Konten Independen</h3>
+            <pre><code>&lt;article class="blog-post"&gt;
+    &lt;header&gt;
+        &lt;h2&gt;Judul Blog Post&lt;/h2&gt;
+        &lt;time datetime="2024-01-15"&gt;15 Januari 2024&lt;/time&gt;
+    &lt;/header&gt;
+    
+    &lt;div class="content"&gt;
+        &lt;p&gt;Konten blog post yang berdiri sendiri...&lt;/p&gt;
+    &lt;/div&gt;
+    
+    &lt;footer&gt;
+        &lt;p&gt;Ditulis oleh: Nama Penulis&lt;/p&gt;
+    &lt;/footer&gt;
+&lt;/article&gt;</code></pre>
+            
+            <h3>&lt;section&gt; - Pengelompokan Konten</h3>
+            <pre><code>&lt;section aria-labelledby="section1-heading"&gt;
+    &lt;h2 id="section1-heading"&gt;Bagian Pertama&lt;/h2&gt;
+    &lt;p&gt;Konten bagian pertama...&lt;/p&gt;
+&lt;/section&gt;
+
+&lt;section aria-labelledby="section2-heading"&gt;
+    &lt;h2 id="section2-heading"&gt;Bagian Kedua&lt;/h2&gt;
+    &lt;p&gt;Konten bagian kedua...&lt;/p&gt;
+&lt;/section&gt;</code></pre>
+            
+            <h3>&lt;aside&gt; - Konten Tambahan</h3>
+            <pre><code>&lt;aside aria-label="Sidebar"&gt;
+    &lt;section&gt;
+        &lt;h3&gt;Artikel Terkait&lt;/h3&gt;
+        &lt;ul&gt;
+            &lt;li&gt;&lt;a href="#"&gt;Artikel 1&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="#"&gt;Artikel 2&lt;/a&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+    &lt;/section&gt;
+&lt;/aside&gt;</code></pre>
+            
+            <h3>&lt;footer&gt; - Bagian Bawah</h3>
+            <pre><code>&lt;footer&gt;
+    &lt;div class="footer-content"&gt;
+        &lt;nav aria-label="Footer navigation"&gt;
+            &lt;ul&gt;
+                &lt;li&gt;&lt;a href="/privacy"&gt;Kebijakan Privasi&lt;/a&gt;&lt;/li&gt;
+                &lt;li&gt;&lt;a href="/terms"&gt;Syarat &amp; Ketentuan&lt;/a&gt;&lt;/li&gt;
+            &lt;/ul&gt;
+        &lt;/nav&gt;
+        &lt;p&gt;&amp;copy; 2024 Nama Perusahaan. Semua hak dilindungi.&lt;/p&gt;
+    &lt;/div&gt;
+&lt;/footer&gt;</code></pre>
+        </section>
+
+        <section id="struktur-semantik-lengkap">
+            <h2>2. Struktur Semantik Lengkap</h2>
+            
+            <h3>Contoh Layout Website</h3>
+            <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="id"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Website Semantik&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;!-- Skip link untuk aksesibilitas --&gt;
+    &lt;a href="#main-content" class="skip-link"&gt;Lompat ke konten utama&lt;/a&gt;
+    
+    &lt;header role="banner"&gt;
+        &lt;h1&gt;Nama Website&lt;/h1&gt;
+        &lt;nav aria-label="Navigasi utama" role="navigation"&gt;
+            &lt;ul&gt;
+                &lt;li&gt;&lt;a href="/" aria-current="page"&gt;Home&lt;/a&gt;&lt;/li&gt;
+                &lt;li&gt;&lt;a href="/about"&gt;Tentang&lt;/a&gt;&lt;/li&gt;
+                &lt;li&gt;&lt;a href="/services"&gt;Layanan&lt;/a&gt;&lt;/li&gt;
+            &lt;/ul&gt;
+        &lt;/nav&gt;
+    &lt;/header&gt;
+
+    &lt;main id="main-content" role="main"&gt;
+        &lt;article&gt;
+            &lt;header&gt;
+                &lt;h2&gt;Judul Artikel Utama&lt;/h2&gt;
+                &lt;p&gt;Dipublikasi pada &lt;time datetime="2024-01-15"&gt;15 Januari 2024&lt;/time&gt;&lt;/p&gt;
+            &lt;/header&gt;
+            
+            &lt;section aria-labelledby="section1"&gt;
+                &lt;h3 id="section1"&gt;Bagian Pertama&lt;/h3&gt;
+                &lt;p&gt;Konten bagian pertama...&lt;/p&gt;
+            &lt;/section&gt;
+            
+            &lt;section aria-labelledby="section2"&gt;
+                &lt;h3 id="section2"&gt;Bagian Kedua&lt;/h3&gt;
+                &lt;p&gt;Konten bagian kedua...&lt;/p&gt;
+            &lt;/section&gt;
+        &lt;/article&gt;
+
+        &lt;aside aria-label="Sidebar"&gt;
+            &lt;section&gt;
+                &lt;h3&gt;Artikel Populer&lt;/h3&gt;
+                &lt;ul&gt;
+                    &lt;li&gt;&lt;a href="#"&gt;Artikel 1&lt;/a&gt;&lt;/li&gt;
+                    &lt;li&gt;&lt;a href="#"&gt;Artikel 2&lt;/a&gt;&lt;/li&gt;
+                &lt;/ul&gt;
+            &lt;/section&gt;
+        &lt;/aside&gt;
+    &lt;/main&gt;
+
+    &lt;footer role="contentinfo"&gt;
+        &lt;nav aria-label="Footer navigation"&gt;
+            &lt;ul&gt;
+                &lt;li&gt;&lt;a href="/privacy"&gt;Privasi&lt;/a&gt;&lt;/li&gt;
+                &lt;li&gt;&lt;a href="/terms"&gt;Syarat&lt;/a&gt;&lt;/li&gt;
+            &lt;/ul&gt;
+        &lt;/nav&gt;
+        &lt;p&gt;&amp;copy; 2024 Semua hak dilindungi.&lt;/p&gt;
+    &lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+        </section>
+
+        <section id="dasar-aria">
+            <h2>3. Dasar ARIA (Accessible Rich Internet Applications)</h2>
+            
+            <h3>Apa itu ARIA?</h3>
+            <p>ARIA adalah spesifikasi W3C yang membantu membuat konten web lebih accessible dengan memberikan semantic meaning tambahan.</p>
+            
+            <h3>ARIA Roles</h3>
+            <pre><code>&lt;!-- Landmark Roles --&gt;
+&lt;header role="banner"&gt;
+&lt;nav role="navigation"&gt;
+&lt;main role="main"&gt;
+&lt;aside role="complementary"&gt;
+&lt;footer role="contentinfo"&gt;
+
+&lt;!-- Widget Roles --&gt;
+&lt;button role="tab"&gt;Tab 1&lt;/button&gt;
+&lt;div role="alert"&gt;Pesan peringatan&lt;/div&gt;
+&lt;div role="dialog"&gt;Modal dialog&lt;/div&gt;
+&lt;ul role="menu"&gt;
+    &lt;li role="menuitem"&gt;Item 1&lt;/li&gt;
+    &lt;li role="menuitem"&gt;Item 2&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+            
+            <h3>ARIA Properties dan States</h3>
+            <pre><code>&lt;!-- aria-label dan aria-labelledby --&gt;
+&lt;button aria-label="Tutup menu"&gt;X&lt;/button&gt;
+&lt;section aria-labelledby="section-title"&gt;
+    &lt;h2 id="section-title"&gt;Judul Section&lt;/h2&gt;
+&lt;/section&gt;
+
+&lt;!-- aria-describedby --&gt;
+&lt;input type="password" aria-describedby="password-help"&gt;
+&lt;div id="password-help"&gt;Password harus minimal 8 karakter&lt;/div&gt;
+
+&lt;!-- aria-hidden --&gt;
+&lt;span aria-hidden="true"&gt;*&lt;/span&gt;
+&lt;span class="sr-only"&gt;wajib diisi&lt;/span&gt;
+
+&lt;!-- aria-current --&gt;
+&lt;nav&gt;
+    &lt;a href="/" aria-current="page"&gt;Home&lt;/a&gt;
+    &lt;a href="/about"&gt;About&lt;/a&gt;
+&lt;/nav&gt;</code></pre>
+            
+            <h3>ARIA Live Regions</h3>
+            <pre><code>&lt;!-- Untuk konten yang update dinamis --&gt;
+&lt;div aria-live="polite" aria-atomic="true"&gt;
+    Item ditambahkan ke keranjang: &lt;span id="cart-count"&gt;0&lt;/span&gt;
+&lt;/div&gt;
+
+&lt;div aria-live="assertive" aria-atomic="true"&gt;
+    &lt;span id="error-message"&gt;&lt;/span&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+// Contoh penggunaan
+document.getElementById('cart-count').textContent = '5';
+document.getElementById('error-message').textContent = 'Terjadi kesalahan!';
+&lt;/script&gt;</code></pre>
+        </section>
+
+        <section id="aksesibilitas-form">
+            <h2>4. Aksesibilitas Form</h2>
+            
+            <h3>Label yang Tepat</h3>
+            <pre><code>&lt;!-- Cara terbaik --&gt;
+&lt;label for="username"&gt;Username:&lt;/label&gt;
+&lt;input type="text" id="username" name="username"&gt;
+
+&lt;!-- Atau menggunakan aria-label --&gt;
+&lt;input type="text" aria-label="Username"&gt;
+
+&lt;!-- Untuk group radio/checkbox --&gt;
+&lt;fieldset&gt;
+    &lt;legend&gt;Jenis Kelamin&lt;/legend&gt;
+    &lt;input type="radio" id="male" name="gender"&gt;
+    &lt;label for="male"&gt;Pria&lt;/label&gt;
+    
+    &lt;input type="radio" id="female" name="gender"&gt;
+    &lt;label for="female"&gt;Wanita&lt;/label&gt;
+&lt;/fieldset&gt;</code></pre>
+            
+            <h3>Error Messages</h3>
+            <pre><code>&lt;label for="email"&gt;Email:&lt;/label&gt;
+&lt;input type="email" id="email" name="email" 
+       aria-describedby="email-error"
+       aria-invalid="false"&gt;
+&lt;div id="email-error" role="alert" aria-live="polite"&gt;&lt;/div&gt;
+
+&lt;script&gt;
+function validateEmail() {
+    const email = document.getElementById('email');
+    const error = document.getElementById('email-error');
+    
+    if (!email.validity.valid) {
+        email.setAttribute('aria-invalid', 'true');
+        error.textContent = 'Format email tidak valid';
+    } else {
+        email.setAttribute('aria-invalid', 'false');
+        error.textContent = '';
+    }
+}
+&lt;/script&gt;</code></pre>
+            
+            <h3>Required Fields</h3>
+            <pre><code>&lt;label for="nama"&gt;
+    Nama Lengkap 
+    &lt;span aria-hidden="true"&gt;*&lt;/span&gt;
+    &lt;span class="sr-only"&gt;wajib diisi&lt;/span&gt;
+&lt;/label&gt;
+&lt;input type="text" id="nama" name="nama" required&gt;</code></pre>
+        </section>
+
+        <section id="teknik-aksesibilitas">
+            <h2>5. Teknik Aksesibilitas Lainnya</h2>
+            
+            <h3>Skip Links</h3>
+            <pre><code>&lt;style&gt;
+.skip-link {
+    position: absolute;
+    top: -40px;
+    left: 6px;
+    background: #000;
+    color: white;
+    padding: 8px;
+    text-decoration: none;
+    z-index: 1000;
+}
+
+.skip-link:focus {
+    top: 6px;
+}
+&lt;/style&gt;
+
+&lt;a href="#main-content" class="skip-link"&gt;
+    Lompat ke konten utama
+&lt;/a&gt;</code></pre>
+            
+            <h3>Screen Reader Only Text</h3>
+            <pre><code>&lt;style&gt;
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+&lt;/style&gt;
+
+&lt;button&gt;
+    &lt;span class="icon"&gt;🔍&lt;/span&gt;
+    &lt;span class="sr-only"&gt;Cari&lt;/span&gt;
+&lt;/button&gt;</code></pre>
+            
+            <h3>Focus Management</h3>
+            <pre><code>&lt;button onclick="openModal()"&gt;Buka Modal&lt;/button&gt;
+
+&lt;div id="modal" role="dialog" aria-labelledby="modal-title" 
+     aria-modal="true" hidden&gt;
+    &lt;h2 id="modal-title"&gt;Judul Modal&lt;/h2&gt;
+    &lt;!-- Konten modal --&gt;
+    &lt;button onclick="closeModal()"&gt;Tutup&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+let previousFocus;
+
+function openModal() {
+    const modal = document.getElementById('modal');
+    previousFocus = document.activeElement;
+    
+    modal.hidden = false;
+    modal.querySelector('button').focus();
+    
+    // Trap focus dalam modal
+    modal.addEventListener('keydown', trapFocus);
+}
+
+function closeModal() {
+    const modal = document.getElementById('modal');
+    modal.hidden = true;
+    previousFocus.focus();
+    modal.removeEventListener('keydown', trapFocus);
+}
+&lt;/script&gt;</code></pre>
+        </section>
+
+        <section id="testing-aksesibilitas">
+            <h2>6. Testing Aksesibilitas</h2>
+            
+            <h3>Tools Automated</h3>
+            <ul>
+                <li><strong>Lighthouse</strong> - Built-in di Chrome DevTools</li>
+                <li><strong>axe DevTools</strong> - Extension browser</li>
+                <li><strong>WAVE</strong> - Web Accessibility Evaluation Tool</li>
+                <li><strong>HTML_CodeSniffer</strong> - Bookmarklet untuk testing</li>
+            </ul>
+            
+            <h3>Manual Testing</h3>
+            <pre><code>1. **Keyboard Navigation**
+   - Tab melalui semua elemen interaktif
+   - Pastikan focus visible
+   - Test dengan screen reader
+
+2. **Screen Reader Testing**
+   - NVDA (Windows, gratis)
+   - VoiceOver (macOS/iOS, built-in)
+   - JAWS (Windows, berbayar)
+
+3. **Color Contrast**
+   - Gunakan tool contrast checker
+   - Minimal ratio 4.5:1 untuk teks normal
+   - 3:1 untuk teks besar</code></pre>
+            
+            <h3>Checklist Cepat</h3>
+            <pre><code>✅ Semua images memiliki alt text
+✅ Form fields memiliki label
+✅ Color bukan satu-satunya cara menyampaikan informasi
+✅ Konten dapat diakses dengan keyboard
+✅ Heading hierarchy logis
+✅ Bahasa halaman didefinisikan
+✅ Autoplay audio/video dapat di-control
+✅ Error messages accessible
+✅ Kontras warna memadai
+✅ Zoom text sampai 200% masih berfungsi</code></pre>
+        </section>
+
+        <section id="contoh-implementasi">
+            <h2>7. Contoh Implementasi</h2>
+            
+            <h3>Accessible Navigation</h3>
+            <pre><code>&lt;nav aria-label="Main navigation"&gt;
+    &lt;ul&gt;
+        &lt;li&gt;
+            &lt;a href="/" aria-current="page"&gt;Home&lt;/a&gt;
+        &lt;/li&gt;
+        &lt;li&gt;
+            &lt;button aria-expanded="false" aria-controls="products-submenu"&gt;
+                Products
+                &lt;span aria-hidden="true"&gt;▼&lt;/span&gt;
+            &lt;/button&gt;
+            &lt;ul id="products-submenu" hidden&gt;
+                &lt;li&gt;&lt;a href="/products/web"&gt;Web Apps&lt;/a&gt;&lt;/li&gt;
+                &lt;li&gt;&lt;a href="/products/mobile"&gt;Mobile Apps&lt;/a&gt;&lt;/li&gt;
+            &lt;/ul&gt;
+        &lt;/li&gt;
+    &lt;/ul&gt;
+&lt;/nav&gt;
+
+&lt;script&gt;
+document.querySelector('button[aria-controls="products-submenu"]')
+    .addEventListener('click', function() {
+        const expanded = this.getAttribute('aria-expanded') === 'true';
+        const submenu = document.getElementById('products-submenu');
+        
+        this.setAttribute('aria-expanded', !expanded);
+        submenu.hidden = expanded;
+    });
+&lt;/script&gt;</code></pre>
+            
+            <h3>Accessible Modal</h3>
+            <pre><code>&lt;button onclick="openDialog('dialog1')"&gt;
+    Buka Dialog
+&lt;/button&gt;
+
+&lt;div id="dialog1" role="dialog" aria-labelledby="dialog1-title" 
+     aria-modal="true" hidden&gt;
+    &lt;h2 id="dialog1-title"&gt;Konfirmasi&lt;/h2&gt;
+    &lt;p&gt;Apakah Anda yakin?&lt;/p&gt;
+    &lt;button onclick="closeDialog('dialog1')" autofocus&gt;
+        Ya
+    &lt;/button&gt;
+    &lt;button onclick="closeDialog('dialog1')"&gt;
+        Tidak
+    &lt;/button&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+let previousFocus;
+
+function openDialog(dialogId) {
+    const dialog = document.getElementById(dialogId);
+    previousFocus = document.activeElement;
+    
+    dialog.hidden = false;
+    dialog.setAttribute('aria-hidden', 'false');
+    
+    // Trap focus
+    dialog.addEventListener('keydown', trapTabKey);
+}
+
+function closeDialog(dialogId) {
+    const dialog = document.getElementById(dialogId);
+    dialog.hidden = true;
+    dialog.setAttribute('aria-hidden', 'true');
+    
+    previousFocus.focus();
+    dialog.removeEventListener('keydown', trapTabKey);
+}
+
+function trapTabKey(e) {
+    if (e.key === 'Tab') {
+        // Implementasi focus trapping
+        e.preventDefault();
+    }
+    
+    if (e.key === 'Escape') {
+        closeDialog('dialog1');
+    }
+}
+&lt;/script&gt;</code></pre>
+        </section>
+    </main>
+
+    <aside>
+        <h3>Tips Penting</h3>
+        <ul>
+            <li>Gunakan elemen semantik HTML5 daripada div</li>
+            <li>Test dengan keyboard navigation</li>
+            <li>Gunakan ARIA hanya ketika diperlukan</li>
+            <li>Pastikan kontras warna memadai</li>
+            <li>Berikan text alternatif untuk gambar</li>
+            <li>Gunakan heading hierarchy yang logis</li>
+            <li>Test dengan screen reader secara berkala</li>
+            <li>Ikuti WCAG guidelines</li>
+        </ul>
+    </aside>
+
+    <footer>
+        <p>&copy; 2025 Panduan Semantik & Aksesibilitas HTML5 by BlackCat. Semua hak dilindungi.</p>
+    </footer>
+</body>
+</html>
